@@ -230,7 +230,7 @@ async function googleReport() {
     ? (h.bad.length ? 'Part of the site is not loading.' : g.sitemap.errors > 0 ? 'Google reported errors reading your sitemap.' : 'Google dropped some of your new pages from its index.')
     : share >= 0.5 ? 'Most of your new pages are now in Google.' : g.indexed > prevIndexed ? 'Google is starting to pick up the new pages, slowly.' : 'Google hasn’t picked up many new pages yet.'
   const bullets = [
-    `Google has indexed ${g.indexed} of your ${g.newPageCount} new pages (route costs, state gas prices, airport guides, reports). ${base ? `On ${base.date} it was ${base.google.indexed}.` : ''}`.trim(),
+    `Google has indexed ${g.indexed} of your ${g.newPageCount} new pages (route costs, state gas prices, airport guides, reports). ${base ? `On ${state.baseline.date} it was ${base.indexed}.` : ''}`.trim(),
     `You showed up in Google searches ${fmt(g.total.impressions)} times in the last 4 weeks${base ? ` (was ${fmt(impBefore)})` : ''} and got ${fmt(g.total.clicks)} clicks${base ? ` (was ${fmt(clicksBefore)})` : ''}.`,
     g.bestNew ? `Best new page: ${g.bestNew.path} appeared in ${fmt(g.bestNew.impressions)} searches (${g.bestNew.clicks} clicks).` : 'None of the new pages has shown up in searches yet.',
     `${healthLine(h)} ${signupLine(s)}`,
