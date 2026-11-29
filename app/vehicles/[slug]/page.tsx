@@ -8,7 +8,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import VehiclePageSkeleton from '../../components/VehiclePageSkeleton'
-import Script from 'next/script'
 import FuelSavingsCalculator from '../../components/FuelSavingsCalculator'
 import VehiclePageProducts from '../../components/VehiclePageProducts'
 import ToolsPromoSidebar from '../../components/ToolsPromoSidebar'
@@ -297,95 +296,20 @@ async function VehicleContent({ params }: Props) {
     }
   }
 
-  // Modify the generateVehicleSchema function
-  async function generateVehicleSchema(vehicle: any, variants: any[]) {
-    // Get best combined MPG/MPGe
-    const bestCombined = getBestCombinedMPG(vehicle)
-    
-    // Get class MPG stats and rating using best combined value
-    const mpgStats = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/vehicles/class-mpg-stats?vclass=${encodeURIComponent(vehicle.VClass)}&mpg=${bestCombined}`,
-      { cache: 'no-store' }
-    ).then(res => res.json())
-
-    // Base vehicle schema
-    const vehicleSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Vehicle',
-      name: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
-      manufacturer: {
-        '@type': 'Organization',
-        name: vehicle.make
-      },
-      modelDate: vehicle.year,
-      vehicleConfiguration: vehicle.trany,
-      driveWheelConfiguration: vehicle.drive,
-      fuelType: vehicle.fuelType1,
-      fuelEfficiency: {
-        '@type': 'QuantitativeValue',
-        value: vehicle.comb08,
-        unitText: usesMPGe(vehicle.fuelType1) ? 'MPGe' : 'MPG'
-      },
-      numberOfForwardGears: vehicle.trany.includes('Speed') ? parseInt(vehicle.trany.split('-')[0]) : undefined,
-      vehicleEngine: {
-        '@type': 'EngineSpecification',
-        engineDisplacement: {
-          '@type': 'QuantitativeValue',
-          value: vehicle.displ,
-          unitText: 'L'
-        },
-        engineType: [
-          vehicle.fuelType1,
-          vehicle.sCharger === 'S' ? 'Supercharged' : '',
-          vehicle.tCharger === 'T' ? 'Turbocharged' : '',
-        ].filter(Boolean).join(' ')
-      }
-    }
-
-    // Product schema
-    const productSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
-      description: `${vehicle.year} ${vehicle.make} ${vehicle.model} with ${bestCombined} ${usesMPGe(vehicle.fuelType1) || vehicle.phevComb ? 'MPGe' : 'MPG'} combined fuel economy. Features ${vehicle.displ}L engine and ${vehicle.drive.toLowerCase()} drivetrain.`,
-      brand: {
-        '@type': 'Brand',
-        name: vehicle.make
-      },
-      model: vehicle.model,
-      modelDate: vehicle.year,
-      vehicleConfiguration: vehicle.trany,
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: (mpgStats.rating || 3.0).toString(),
-        bestRating: '5',
-        worstRating: '1',
-        ratingCount: mpgStats.total_vehicles,
-        reviewCount: mpgStats.total_vehicles,
-        description: `Rating based on combined fuel economy of ${bestCombined} ${usesMPGe(vehicle.fuelType1) || vehicle.phevComb ? 'MPGe' : 'MPG'} compared to other vehicles in the ${vehicle.VClass} class (range: ${mpgStats.min_mpg}-${mpgStats.max_mpg} ${usesMPGe(vehicle.fuelType1) || vehicle.phevComb ? 'MPGe' : 'MPG'}, average: ${mpgStats.avg_mpg} ${usesMPGe(vehicle.fuelType1) || vehicle.phevComb ? 'MPGe' : 'MPG'}). A higher rating indicates better fuel efficiency.`
-      },
-      additionalProperty: [
-        {
-          '@type': 'PropertyValue',
-          name: 'Combined Fuel Economy',
-          value: `${bestCombined} ${usesMPGe(vehicle.fuelType1) || vehicle.phevComb ? 'MPGe' : 'MPG'}`
-        },
-        {
-          '@type': 'PropertyValue',
-          name: 'City Fuel Economy',
-          value: `${vehicle.phevCity || vehicle.city08} ${usesMPGe(vehicle.fuelType1) || vehicle.phevCity ? 'MPGe' : 'MPG'}`
-        },
-        {
-          '@type': 'PropertyValue',
-          name: 'Highway Fuel Economy',
-          value: `${vehicle.phevHwy || vehicle.highway08} ${usesMPGe(vehicle.fuelType1) || vehicle.phevHwy ? 'MPGe' : 'MPG'}`
-        }
-      ]
-    }
-
+  // Structured data: breadcrumbs only. These pages used to declare a Product/Vehicle with an
+  // AggregateRating built from class MPG stats (ratingCount = cars in the class, not reviews).
+  // Google flags that in the Product snippets report and treats self-made ratings as spammy
+  // markup, and a Vehicle is a Product subtype that would keep asking for offers/reviews we don't have.
+  async function generateVehicleSchema(vehicle: any, _variants: any[]) {
+    const pageUrl = `${baseUrl}/vehicles/${vehicleSlug(vehicle)}`
     return {
       '@context': 'https://schema.org',
-      '@graph': [vehicleSchema, productSchema]
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+        { '@type': 'ListItem', position: 2, name: 'Vehicle MPG', item: `${baseUrl}/vehicles` },
+        { '@type': 'ListItem', position: 3, name: `${vehicle.year} ${vehicle.make} ${vehicle.model}`, item: pageUrl },
+      ],
     }
   }
 
@@ -407,9 +331,7 @@ async function VehicleContent({ params }: Props) {
   
   return (
     <>
-      <Script id="vehicle-schema" type="application/ld+json">
-        {JSON.stringify(schemas)}
-      </Script>
+      <script id="vehicle-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
       <div className="container mx-auto px-4 py-8 font-heading">
         {/* Wrap content in flex layout */}
         <div className="flex flex-col lg:flex-row gap-8">
