@@ -252,7 +252,10 @@ async function googleReport() {
 async function bingReport() {
   const [b, h, s] = [await bingData(), await health(), await signups()]
   const base = state.baseline?.bing
-  const change = pct(b.recent.clicks, b.prior.clicks)
+  // Compare with the Nov 2026 baseline (month-over-month swings are mostly seasonal for road-trip traffic)
+  const compareClicks = base ? base.recent.clicks : b.prior.clicks
+  const compareLabel = base ? `on ${state.baseline.date}` : 'the month before'
+  const change = pct(b.recent.clicks, compareClicks)
   const moved = BING_TARGETS.map((q) => ({ q, now: b.targets[q].position, before: base?.targets?.[q]?.position ?? null }))
     .filter((t) => t.now && t.before && t.before - t.now >= 1.5).sort((x, y) => (y.before - y.now) - (x.before - x.now))
   const fell = BING_TARGETS.map((q) => ({ q, now: b.targets[q].position, before: base?.targets?.[q]?.position ?? null }))
@@ -260,10 +263,10 @@ async function bingReport() {
   let verdict = '👀'
   if (h.bad.length || (change !== null && change <= -25)) verdict = '⚠️'
   else if ((change !== null && change >= 10) || moved.length) verdict = '✅'
-  const summary = verdict === '⚠️' ? (h.bad.length ? 'Part of the site is not loading.' : `Bing clicks dropped ${Math.abs(change)}% from the month before.`)
+  const summary = verdict === '⚠️' ? (h.bad.length ? 'Part of the site is not loading.' : `Bing clicks dropped ${Math.abs(change)}% compared with ${compareLabel}.`)
     : verdict === '✅' ? `Bing traffic is moving the right way${change !== null ? `, clicks ${change >= 0 ? 'up' : 'down'} ${Math.abs(change)}%` : ''}.` : 'Bing is steady, no big moves yet.'
   const bullets = [
-    `Bing: ${fmt(b.recent.clicks)} clicks and ${fmt(b.recent.impressions)} appearances in the last 30 days (month before: ${fmt(b.prior.clicks)} clicks).`,
+    `Bing: ${fmt(b.recent.clicks)} clicks and ${fmt(b.recent.impressions)} appearances in the last 30 days (${compareLabel}: ${fmt(compareClicks)} clicks).`,
     moved.length ? `Climbing: ${moved.slice(0, 3).map((t) => `"${t.q}" now #${t.now.toFixed(0)} (was #${t.before.toFixed(0)})`).join(', ')}.` : 'No target search has climbed noticeably yet.',
     ...(fell.length ? [`Slipping: ${fell.slice(0, 2).map((t) => `"${t.q}" now #${t.now.toFixed(0)} (was #${t.before.toFixed(0)})`).join(', ')}.`] : []),
     'Discover Cars: check your Discover Cars dashboard for clicks and bookings (they don’t share that data with us automatically).',
