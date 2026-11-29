@@ -67,7 +67,7 @@ async function gsc(method, path, body) {
   }
   const base = path.startsWith('/v1/') ? 'https://searchconsole.googleapis.com' : 'https://www.googleapis.com'
   return retry(async () => {
-    const r = await fetch(base + path, { method, headers: { Authorization: `Bearer ${gscToken}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+    const r = await fetch(base + path, { method, headers: { Authorization: `Bearer ${gscToken}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) })
     if (!r.ok) throw new Error(`GSC ${path} HTTP ${r.status}`)
     return r.status === 204 ? {} : r.json()
   })
@@ -117,13 +117,17 @@ async function googleData({ inspectAll = true } = {}) {
   const bestNew = rows.filter((r) => newSet.has(new URL(r.keys[0]).pathname)).sort((a, b) => b.impressions - a.impressions)[0] || null
   let indexed = null, notIndexedSample = []
   if (inspectAll) {
+    // 6 at a time keeps us well under Google's 600 inspections/minute limit
     indexed = 0
-    for (const p of pages) {
-      const cov = await inspect(p)
-      if (/indexed/i.test(cov) && !/not indexed/i.test(cov)) indexed++
-      else if (notIndexedSample.length < 4) notIndexedSample.push(`${p} (${cov})`)
-      await sleep(300)
+    const queue = [...pages]
+    const worker = async () => {
+      for (let p = queue.shift(); p; p = queue.shift()) {
+        const cov = await inspect(p)
+        if (/indexed/i.test(cov) && !/not indexed/i.test(cov)) indexed++
+        else if (notIndexedSample.length < 4) notIndexedSample.push(`${p} (${cov})`)
+      }
     }
+    await Promise.all(Array.from({ length: 6 }, worker))
   }
   const sm = await gsc('GET', `/webmasters/v3/sites/${SC}/sitemaps/https%3A%2F%2Fmpgcalculator.net%2Fsitemap.xml`).catch(() => ({}))
   return { window: `${start} to ${end}`, total, bySection, newPageCount: pages.length, indexed, notIndexedSample, bestNew: bestNew ? { path: new URL(bestNew.keys[0]).pathname, impressions: bestNew.impressions, clicks: bestNew.clicks } : null, sitemap: { submitted: sm.contents?.[0]?.submitted, lastDownloaded: (sm.lastDownloaded || '').slice(0, 10), errors: Number(sm.errors || 0) } }
@@ -134,7 +138,7 @@ const BING_TARGETS = ['gas calculator', 'road trip planner', 'trip planner', 'ga
 async function bing(method, params = {}) {
   const qs = new URLSearchParams({ apikey: env.BING_WEBMASTER_API_KEY, siteUrl: `${SITE}/`, ...params })
   return retry(async () => {
-    const r = await fetch(`https://ssl.bing.com/webmaster/api.svc/json/${method}?${qs}`)
+    const r = await fetch(`https://ssl.bing.com/webmaster/api.svc/json/${method}?${qs}`, { signal: AbortSignal.timeout(60000) })
     if (!r.ok) throw new Error(`Bing ${method} HTTP ${r.status}`)
     return (await r.json()).d || []
   })
