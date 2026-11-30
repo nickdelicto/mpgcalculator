@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { Pool } from 'pg'
+import { cookies } from 'next/headers'
 
 const pool = new Pool({
   user: process.env.DB_USER,
@@ -10,6 +11,10 @@ const pool = new Pool({
 })
 
 export async function GET(request: Request) {
+  const token = cookies().get('admin_token')?.value
+  if (!process.env.ADMIN_SECRET || token !== process.env.ADMIN_SECRET) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
   const { searchParams } = new URL(request.url)
   const date = searchParams.get('date')
   const domain = searchParams.get('domain')

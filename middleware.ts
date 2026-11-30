@@ -12,7 +12,11 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith('/bolingo')) {
     // Allow access to login page
     if (pathname === '/bolingo/login') {
-      return NextResponse.next()
+      // Tell app/bolingo/layout.tsx this is the login page (request header,
+      // so headers() can read it) so it skips the admin check.
+      const requestHeaders = new Headers(request.headers)
+      requestHeaders.set('x-pathname', pathname)
+      return NextResponse.next({ request: { headers: requestHeaders } })
     }
 
     // Check for admin cookie

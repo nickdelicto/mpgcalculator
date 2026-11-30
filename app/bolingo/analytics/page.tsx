@@ -73,15 +73,15 @@ function people(n: number) {
 // Network type badges. Datacenter is the one that matters, so it is the only
 // one coloured as a warning.
 const NETWORK_BADGE: Record<string, { text: string; cls: string }> = {
-  datacenter: { text: 'datacenter', cls: 'bg-red-100 text-red-700' },
-  isp: { text: 'isp', cls: 'bg-green-100 text-green-700' },
-  mobile: { text: 'mobile', cls: 'bg-blue-100 text-blue-700' },
-  edu: { text: 'edu', cls: 'bg-violet-100 text-violet-700' },
-  unknown: { text: 'unknown', cls: 'bg-gray-100 text-gray-600' },
+  datacenter: { text: 'datacenter', cls: 'bg-red-900/50 text-red-300' },
+  isp: { text: 'isp', cls: 'bg-green-900/50 text-green-300' },
+  mobile: { text: 'mobile', cls: 'bg-blue-900/50 text-blue-300' },
+  edu: { text: 'edu', cls: 'bg-violet-900/50 text-violet-300' },
+  unknown: { text: 'unknown', cls: 'bg-slate-700 text-slate-300' },
 }
 
 const browserColors: Record<string, string> = {
-  Chrome: '#4285F4', Safari: '#111827', Firefox: '#FF7139',
+  Chrome: '#4285F4', Safari: '#e2e8f0', Firefox: '#FF7139',
   Edge: '#0078D7', Opera: '#FF1B2D', Samsung: '#1428A0',
   Brave: '#FB542B', Vivaldi: '#EF3939', DuckDuckGo: '#DE5833', Other: '#737373',
 }
@@ -89,18 +89,18 @@ const deviceColors: Record<string, string> = { desktop: BLUE, mobile: GREEN, tab
 
 function StatCard({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="bg-white rounded-lg shadow p-4">
-      <div className="text-2xl font-semibold text-gray-900">{value}</div>
-      <div className="text-xs text-gray-500 mt-1 uppercase tracking-wide">{label}</div>
+    <div className="bg-slate-800 rounded-lg shadow p-4">
+      <div className="text-2xl font-semibold text-slate-100">{value}</div>
+      <div className="text-xs text-slate-400 mt-1 uppercase tracking-wide">{label}</div>
     </div>
   )
 }
 
 function Panel({ title, children, right }: { title: string; children: ReactNode; right?: ReactNode }) {
   return (
-    <div className="bg-white rounded-lg shadow p-5 min-w-0">
+    <div className="bg-slate-800 rounded-lg shadow p-5 min-w-0">
       <div className="flex justify-between items-center mb-3 gap-2">
-        <h3 className="text-sm font-semibold text-gray-700">{title}</h3>
+        <h3 className="text-sm font-semibold text-slate-300">{title}</h3>
         {right}
       </div>
       {children}
@@ -109,7 +109,7 @@ function Panel({ title, children, right }: { title: string; children: ReactNode;
 }
 
 function Empty({ text }: { text: string }) {
-  return <div className="text-xs text-gray-400">{text}</div>
+  return <div className="text-xs text-slate-500">{text}</div>
 }
 
 /** Tap-to-open bubble showing a full page path that is cut off in its row. */
@@ -147,11 +147,11 @@ function InfoTip({ text }: { text: string }) {
     <>
       <button ref={btn} type="button" aria-label="Show full page"
         onClick={(e) => { e.stopPropagation(); setOpen((o) => !o) }}
-        className="flex-none w-5 h-5 ml-1 rounded-full border border-gray-300 text-gray-500 text-[11px] font-bold italic font-serif inline-flex items-center justify-center hover:bg-gray-100">i</button>
+        className="flex-none w-5 h-5 ml-1 rounded-full border border-slate-600 text-slate-400 text-[11px] font-bold italic font-serif inline-flex items-center justify-center hover:bg-slate-700">i</button>
       {open && typeof document !== 'undefined' && createPortal(
         <div ref={tip} onClick={(e) => e.stopPropagation()}
           style={{ position: 'fixed', zIndex: 9998, ...(pos || { top: -9999, left: -9999, width: 280 }) }}
-          className="bg-white border border-gray-200 rounded-lg shadow-lg px-3 py-2 text-xs text-gray-800 break-all select-text">
+          className="bg-slate-800 border border-slate-700 rounded-lg shadow-lg px-3 py-2 text-xs text-slate-200 break-all select-text">
           {text}
         </div>,
         document.body,
@@ -169,14 +169,14 @@ function ListRow({ label, count, pct, secondary, onClick, stacked }: {
   if (stacked && typeof label === 'string') { try { shown = decodeURIComponent(label) } catch { /* keep raw */ } }
   return (
     <div onClick={onClick}
-      className={`flex items-center gap-2 px-1 py-1.5 border-b border-gray-100 text-sm rounded ${onClick ? 'cursor-pointer hover:bg-blue-50' : ''}`}>
+      className={`flex items-center gap-2 px-1 py-1.5 border-b border-slate-700 text-sm rounded ${onClick ? 'cursor-pointer hover:bg-blue-900/40' : ''}`}>
       <span className="flex items-center flex-1 min-w-0">
-        <span className="text-gray-800 truncate">{shown}</span>
+        <span className="text-slate-200 truncate">{shown}</span>
         {stacked && typeof shown === 'string' && <InfoTip text={shown} />}
       </span>
-      {secondary != null && <span className="text-gray-400 text-xs whitespace-nowrap">{secondary}</span>}
-      {pct != null && <span className="text-gray-400 text-xs w-9 text-right">{pct}%</span>}
-      <span className="text-blue-700 font-semibold w-12 text-right">{count}</span>
+      {secondary != null && <span className="text-slate-500 text-xs whitespace-nowrap">{secondary}</span>}
+      {pct != null && <span className="text-slate-500 text-xs w-9 text-right">{pct}%</span>}
+      <span className="text-blue-300 font-semibold w-12 text-right">{count}</span>
     </div>
   )
 }
@@ -184,10 +184,10 @@ function ListRow({ label, count, pct, secondary, onClick, stacked }: {
 function BarRow({ label, pct, color }: { label: string; pct: number; color?: string }) {
   return (
     <div className="mb-3">
-      <div className="flex justify-between text-sm text-gray-700 mb-1">
+      <div className="flex justify-between text-sm text-slate-300 mb-1">
         <span>{label}</span><span>{pct}%</span>
       </div>
-      <div className="h-1.5 bg-gray-100 rounded overflow-hidden">
+      <div className="h-1.5 bg-slate-700 rounded overflow-hidden">
         <div className="h-full" style={{ width: `${pct}%`, background: color || BLUE }} />
       </div>
     </div>
@@ -210,10 +210,10 @@ function TrafficChart({ data, id }: { data: any[]; id: string }) {
               <stop offset="95%" stopColor={BLUE} stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-          <XAxis dataKey="day" stroke="#9ca3af" fontSize={11} tickFormatter={fmtDay} />
-          <YAxis stroke="#9ca3af" fontSize={11} allowDecimals={false} />
-          <Tooltip labelFormatter={(d) => fmtDay(String(d))} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+          <XAxis dataKey="day" stroke="#94a3b8" fontSize={11} tickFormatter={fmtDay} />
+          <YAxis stroke="#94a3b8" fontSize={11} allowDecimals={false} />
+          <Tooltip labelFormatter={(d) => fmtDay(String(d))} contentStyle={{ background: '#0f172a', border: '1px solid #334155', color: '#e2e8f0' }} />
           <Area type="monotone" dataKey="views" stroke={BLUE} fill={`url(#${id})`} name="Views" />
           <Area type="monotone" dataKey="visitors" stroke={GREEN} fill="none" strokeDasharray="4 4" name="People" />
         </AreaChart>
@@ -241,13 +241,13 @@ function DrillView({ drill, data, loading, onBack, periodLabel }: {
   return (
     <>
       <div className="flex items-center gap-3 mb-5 flex-wrap">
-        <button onClick={onBack} className="text-blue-600 text-sm font-medium hover:underline">&larr; Back</button>
-        <span className="text-lg font-semibold text-gray-900 truncate max-w-full">{drillTitle(drill)}</span>
-        <span className="text-xs text-gray-400 uppercase">{drill.type}</span>
-        <span className="text-xs text-gray-400 ml-auto">{periodLabel}</span>
+        <button onClick={onBack} className="text-blue-400 text-sm font-medium hover:underline">&larr; Back</button>
+        <span className="text-lg font-semibold text-slate-100 truncate max-w-full">{drillTitle(drill)}</span>
+        <span className="text-xs text-slate-500 uppercase">{drill.type}</span>
+        <span className="text-xs text-slate-500 ml-auto">{periodLabel}</span>
       </div>
 
-      {loading && <div className="text-gray-500 py-10 text-center">Loading...</div>}
+      {loading && <div className="text-slate-400 py-10 text-center">Loading...</div>}
 
       {!loading && data && (
         <>
@@ -348,7 +348,7 @@ function EngagementTable({ period }: { period: string | null }) {
     <Panel title="Visit quality"
       right={
         <select value={by} onChange={(e) => setBy(e.target.value)}
-          className="text-xs border border-gray-300 rounded px-2 py-1 bg-white text-gray-700">
+          className="text-xs border border-slate-600 rounded px-2 py-1 bg-slate-800 text-slate-300">
           {ENGAGEMENT_DIMS.map((d) => <option key={d.by} value={d.by}>By {d.label.toLowerCase()}</option>)}
         </select>
       }>
@@ -357,7 +357,7 @@ function EngagementTable({ period }: { period: string | null }) {
       {rows && rows.length > 0 && (
         <div className="overflow-x-auto">
           <table className="min-w-full text-sm">
-            <thead className="text-left text-xs text-gray-500">
+            <thead className="text-left text-xs text-slate-400">
               <tr>
                 <th className="py-1 pr-2 font-medium">{ENGAGEMENT_DIMS.find((d) => d.by === by)?.label}</th>
                 <th className="py-1 px-2 font-medium text-right">Visits</th>
@@ -366,18 +366,18 @@ function EngagementTable({ period }: { period: string | null }) {
                 <th className="py-1 pl-2 font-medium text-right">Bounce</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-700">
               {rows.map((r) => {
                 let dim = String(r.dimension)
                 if (by === 'country') dim = `${countryFlag(dim)} ${countryName(dim)}`
                 if (by === 'path') { try { dim = decodeURIComponent(dim) } catch { /* keep */ } }
                 return (
                   <tr key={String(r.dimension)}>
-                    <td className="py-1.5 pr-2 text-gray-800 max-w-[220px] truncate">{dim}</td>
-                    <td className="py-1.5 px-2 text-right text-blue-700 font-semibold">{r.sessions}</td>
-                    <td className="py-1.5 px-2 text-right text-gray-600">{r.avg_pages}</td>
-                    <td className="py-1.5 px-2 text-right text-gray-600">{r.avg_duration != null ? fmtDuration(r.avg_duration) : '-'}</td>
-                    <td className={`py-1.5 pl-2 text-right ${r.bounce_rate > 70 ? 'text-red-600' : 'text-gray-600'}`}>{r.bounce_rate}%</td>
+                    <td className="py-1.5 pr-2 text-slate-200 max-w-[220px] truncate">{dim}</td>
+                    <td className="py-1.5 px-2 text-right text-blue-300 font-semibold">{r.sessions}</td>
+                    <td className="py-1.5 px-2 text-right text-slate-300">{r.avg_pages}</td>
+                    <td className="py-1.5 px-2 text-right text-slate-300">{r.avg_duration != null ? fmtDuration(r.avg_duration) : '-'}</td>
+                    <td className={`py-1.5 pl-2 text-right ${r.bounce_rate > 70 ? 'text-red-400' : 'text-slate-300'}`}>{r.bounce_rate}%</td>
                   </tr>
                 )
               })}
@@ -393,7 +393,7 @@ function PillButton({ active, onClick, children, color = 'blue' }: { active: boo
   const on = color === 'green' ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'
   return (
     <button onClick={onClick}
-      className={`px-3.5 py-1.5 rounded-md text-sm ${active ? `${on} font-semibold` : 'bg-white text-gray-700 shadow-sm hover:bg-gray-50'}`}>
+      className={`px-3.5 py-1.5 rounded-md text-sm ${active ? `${on} font-semibold` : 'bg-slate-800 text-slate-300 shadow-sm hover:bg-slate-700/60'}`}>
       {children}
     </button>
   )
@@ -498,10 +498,11 @@ export default function SiteAnalyticsAdmin() {
     : PERIODS.find((p) => p.value === days)?.label || `${days}d`
 
   return (
+    <div className="bg-slate-900 text-slate-200 min-h-screen [color-scheme:dark]">
     <div className="max-w-7xl mx-auto py-6 px-4">
       <div className="mb-4">
-        <h2 className="text-lg font-semibold text-gray-900">Site traffic</h2>
-        <p className="text-sm text-gray-500">
+        <h2 className="text-lg font-semibold text-slate-100">Site traffic</h2>
+        <p className="text-sm text-slate-400">
           {showAll ? 'Everything, bots included' : 'People only, meaning visitors who scrolled, tapped or typed'}
         </p>
       </div>
@@ -522,19 +523,19 @@ export default function SiteAnalyticsAdmin() {
 
       {/* Custom date range */}
       {days === 'custom' && (
-        <div className="flex items-center gap-2 mb-5 p-3 bg-white rounded-lg shadow flex-wrap">
+        <div className="flex items-center gap-2 mb-5 p-3 bg-slate-800 rounded-lg shadow flex-wrap">
           <input type="date" value={customStart} max={getETDateString()} onChange={(e) => setCustomStart(e.target.value)}
-            className="px-2 py-1.5 rounded border border-gray-300 text-sm" />
-          <span className="text-gray-500 text-sm">to</span>
+            className="px-2 py-1.5 rounded border border-slate-600 text-sm" />
+          <span className="text-slate-400 text-sm">to</span>
           <input type="date" value={customEnd} max={getETDateString()} onChange={(e) => setCustomEnd(e.target.value)}
-            className="px-2 py-1.5 rounded border border-gray-300 text-sm" />
+            className="px-2 py-1.5 rounded border border-slate-600 text-sm" />
           <button
             onClick={() => setCustomApplied({ start: customStart, end: customEnd })}
             disabled={!customStart || !customEnd || customStart > customEnd}
             className="px-4 py-1.5 rounded bg-blue-600 text-white text-sm font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed">
             Apply
           </button>
-          <span className="text-gray-400 text-xs ml-auto">Dates in EST/EDT</span>
+          <span className="text-slate-500 text-xs ml-auto">Dates in EST/EDT</span>
         </div>
       )}
 
@@ -545,10 +546,10 @@ export default function SiteAnalyticsAdmin() {
 
       {/* Realtime */}
       {!drill && realtime && (
-        <div className="bg-white rounded-lg shadow p-4 mb-5">
+        <div className="bg-slate-800 rounded-lg shadow p-4 mb-5">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            <span className="text-sm font-semibold text-gray-900">
+            <span className="text-sm font-semibold text-slate-100">
               {realtime.activeCount} {realtime.activeCount === 1 ? (showAll ? 'visitor' : 'person') : (showAll ? 'visitors' : 'people')} on the site right now
             </span>
           </div>
@@ -559,9 +560,9 @@ export default function SiteAnalyticsAdmin() {
                 try { page = decodeURIComponent(page) } catch { /* keep raw */ }
                 const place = [v.city, v.country && v.country !== 'US' ? countryName(v.country) : null].filter(Boolean).join(', ') || 'Unknown city'
                 return (
-                  <div key={i} className="text-xs text-gray-500 leading-snug min-w-0">
+                  <div key={i} className="text-xs text-slate-400 leading-snug min-w-0">
                     <div>
-                      <span className="text-gray-800 font-semibold">{countryFlag(v.country)} {place}</span>
+                      <span className="text-slate-200 font-semibold">{countryFlag(v.country)} {place}</span>
                       {' · '}{v.deviceType || '?'}{v.os ? ` (${v.os})` : ''}
                       {' · '}from {v.source || 'direct'}
                     </div>
@@ -577,10 +578,10 @@ export default function SiteAnalyticsAdmin() {
         </div>
       )}
 
-      {error && <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg mb-5 text-sm">Error loading dashboard. {error}</div>}
+      {error && <div className="p-4 bg-red-950/50 border border-red-800 text-red-300 rounded-lg mb-5 text-sm">Error loading dashboard. {error}</div>}
 
-      {loading && !data && !drill && <div className="text-gray-500 py-10 text-center">Loading data...</div>}
-      {days === 'custom' && !customApplied && !drill && <div className="text-gray-500 py-6 text-center text-sm">Pick a start and end date, then Apply.</div>}
+      {loading && !data && !drill && <div className="text-slate-400 py-10 text-center">Loading data...</div>}
+      {days === 'custom' && !customApplied && !drill && <div className="text-slate-400 py-6 text-center text-sm">Pick a start and end date, then Apply.</div>}
 
       {!drill && data && (
         <div className={loading ? 'opacity-60 transition-opacity' : ''}>
@@ -592,28 +593,28 @@ export default function SiteAnalyticsAdmin() {
           </div>
 
           {/* Engagement strip */}
-          <div className="bg-white rounded-lg shadow p-5 mb-4">
-            <div className="text-sm font-semibold text-gray-700 mb-3">Engagement</div>
+          <div className="bg-slate-800 rounded-lg shadow p-5 mb-4">
+            <div className="text-sm font-semibold text-slate-300 mb-3">Engagement</div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <div className="text-xl font-semibold text-gray-900">{fmtDuration(data.engagement.avgSessionDuration)}</div>
-                <div className="text-xs text-gray-500 uppercase">Avg visit</div>
+                <div className="text-xl font-semibold text-slate-100">{fmtDuration(data.engagement.avgSessionDuration)}</div>
+                <div className="text-xs text-slate-400 uppercase">Avg visit</div>
               </div>
               <div>
-                <div className="text-xl font-semibold text-gray-900">{data.engagement.avgPagesPerSession}</div>
-                <div className="text-xs text-gray-500 uppercase">Pages per visit</div>
+                <div className="text-xl font-semibold text-slate-100">{data.engagement.avgPagesPerSession}</div>
+                <div className="text-xs text-slate-400 uppercase">Pages per visit</div>
               </div>
               <div>
-                <div className={`text-xl font-semibold ${data.engagement.bounceRate > 70 ? 'text-red-600' : 'text-gray-900'}`}>{data.engagement.bounceRate}%</div>
-                <div className="text-xs text-gray-500 uppercase">Bounce rate</div>
+                <div className={`text-xl font-semibold ${data.engagement.bounceRate > 70 ? 'text-red-400' : 'text-slate-100'}`}>{data.engagement.bounceRate}%</div>
+                <div className="text-xs text-slate-400 uppercase">Bounce rate</div>
               </div>
               <div>
-                <div className="text-xl font-semibold text-gray-900">
+                <div className="text-xl font-semibold text-slate-100">
                   {data.engagement.totalKnownVisitors > 0
                     ? Math.round((data.engagement.returningVisitors / data.engagement.totalKnownVisitors) * 100)
                     : 0}%
                 </div>
-                <div className="text-xs text-gray-500 uppercase">Returning</div>
+                <div className="text-xs text-slate-400 uppercase">Returning</div>
               </div>
             </div>
           </div>
@@ -694,8 +695,8 @@ export default function SiteAnalyticsAdmin() {
                 }
                 return (
                   <>
-                    <div className="text-xs text-gray-500 mb-2">
-                      <strong className={dc / (total || 1) > 0.3 ? 'text-red-600' : 'text-emerald-600'}>
+                    <div className="text-xs text-slate-400 mb-2">
+                      <strong className={dc / (total || 1) > 0.3 ? 'text-red-400' : 'text-emerald-400'}>
                         {total ? Math.round((dc / total) * 100) : 0}% datacenter
                       </strong>
                       {unknown > 0 && <span> · {Math.round((unknown / (total || 1)) * 100)}% unrecorded</span>}
@@ -763,13 +764,14 @@ export default function SiteAnalyticsAdmin() {
             <EngagementTable period={periodQuery()} />
           </div>
 
-          <div className="mt-6 text-xs text-gray-400 text-center">
+          <div className="mt-6 text-xs text-slate-500 text-center">
             Period {new Date(data.since).toLocaleDateString()} to {new Date(data.until).toLocaleDateString()}
             {' · '}
             Updated {new Date().toLocaleTimeString()}
           </div>
         </div>
       )}
+    </div>
     </div>
   )
 }

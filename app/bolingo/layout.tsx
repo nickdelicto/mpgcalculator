@@ -1,4 +1,4 @@
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 
 /**
@@ -29,6 +29,12 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
+  // The login page lives under this layout, so let it render without the
+  // admin check (middleware already sends logged-out visitors here).
+  if (headers().get('x-pathname') === '/bolingo/login') {
+    return <>{children}</>
+  }
+
   const isAdmin = await checkAdmin()
   
   if (!isAdmin) {
