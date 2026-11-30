@@ -8,6 +8,10 @@ const nextConfig = {
   experimental: {
     // This will exclude the template page from production builds
     excludeDefaultMomentLocales: true,
+    // geoip-lite reads its data files from its own folder at runtime, so it
+    // must stay a plain node_modules require, not be bundled
+    // (app/api/analytics/site-event/route.ts).
+    serverComponentsExternalPackages: ['geoip-lite'],
   },
 
   // Explicitly ignore the template page in production

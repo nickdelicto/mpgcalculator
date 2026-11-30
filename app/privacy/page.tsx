@@ -78,7 +78,14 @@ export default function PrivacyPolicy() {
           <li><strong>Analytics Cookies</strong>: Help us understand how you interact with our Service, helping us improve our offerings.</li>
         </ul>
         <p className="mb-4">
-          You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. 
+          We also run our own first-party analytics, which uses no cookies. It counts page visits,
+          taps on links and buttons, the referring site, device and browser type, and an approximate
+          location (country, region and city) looked up from your IP address. Your IP address is not
+          stored. A random visitor ID is kept in your browser&apos;s local storage so repeat visits
+          can be counted, and the data stays on our own servers.
+        </p>
+        <p className="mb-4">
+          You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
           However, if you do not accept cookies, you may not be able to use some portions of our Service.
         </p>
       </section>

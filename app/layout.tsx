@@ -8,6 +8,7 @@ import { Footer } from './components/Footer'
 import Script from 'next/script'
 import { headers } from 'next/headers'
 import MetaPixel from './components/MetaPixel'
+import SiteAnalytics from './components/SiteAnalytics'
 
 // Open Sans for body text
 const openSans = Open_Sans({ 
@@ -168,6 +169,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer />
+        <SiteAnalytics />
       </body>
     </html>
   )
