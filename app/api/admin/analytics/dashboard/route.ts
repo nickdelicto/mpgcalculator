@@ -68,9 +68,9 @@ export async function GET(request: Request) {
       q((s) => `SELECT ROUND(AVG(duration_sec))::int AS avg_session_duration,
                        ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY duration_sec))::int AS median_session_duration
                 FROM (
-                  SELECT session_hash, EXTRACT(EPOCH FROM (MAX(created_at) - MIN(created_at))) AS duration_sec
+                  SELECT session_hash, LEAST(3600, EXTRACT(EPOCH FROM (GREATEST(MAX(created_at), MAX(COALESCE(last_seen_at, created_at))) - MIN(created_at)))) AS duration_sec
                   FROM ${TABLE} WHERE ${s.where} AND session_hash IS NOT NULL
-                  GROUP BY session_hash HAVING COUNT(*) >= 2
+                  GROUP BY session_hash
                 ) sessions`),
       q((s) => `SELECT ROUND(AVG(page_count)::numeric, 1)::float AS avg_pages_per_session,
                        ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY page_count)::numeric, 1)::float AS median_pages_per_session
@@ -79,13 +79,14 @@ export async function GET(request: Request) {
                   FROM ${TABLE} WHERE ${s.where} AND session_hash IS NOT NULL
                   GROUP BY session_hash
                 ) sessions`),
+      // Bounce = not engaged, as in GA4: one page, under 10 seconds, no taps.
       q((s) => `SELECT COUNT(*)::int AS total_sessions,
-                       (COUNT(*) FILTER (WHERE page_count = 1))::int AS bounced_sessions
+                       (COUNT(*) FILTER (WHERE page_count = 1 AND duration_sec < 10 AND NOT EXISTS (SELECT 1 FROM ${TABLE} t WHERE t.session_hash = x.session_hash AND t.event_type = 'tap' AND t.created_at >= x.started AND t.created_at <= x.started + INTERVAL '6 hours')))::int AS bounced_sessions
                 FROM (
-                  SELECT session_hash, COUNT(*) AS page_count
+                  SELECT session_hash, COUNT(*) AS page_count, MIN(created_at) AS started, LEAST(3600, EXTRACT(EPOCH FROM (GREATEST(MAX(created_at), MAX(COALESCE(last_seen_at, created_at))) - MIN(created_at)))) AS duration_sec
                   FROM ${TABLE} WHERE ${s.where} AND session_hash IS NOT NULL
                   GROUP BY session_hash
-                ) sessions`),
+                ) x`),
       q((s) => `SELECT COUNT(DISTINCT visitor_id)::int AS total_known_visitors,
                        (COUNT(DISTINCT visitor_id) FILTER (WHERE session_count > 1))::int AS returning_visitors
                 FROM (

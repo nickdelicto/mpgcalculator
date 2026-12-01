@@ -49,6 +49,10 @@ CREATE TABLE IF NOT EXISTS analytics.site_events (
   created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Time on site: heartbeats (every 30s while the tab is visible) stamp the
+-- session's latest pageview, so a one-page visit spent using a calculator
+-- is measured instead of counting as 0 seconds.
+ALTER TABLE analytics.site_events ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ;
 CREATE INDEX IF NOT EXISTS site_events_created_at_idx ON analytics.site_events (created_at);
 CREATE INDEX IF NOT EXISTS site_events_event_type_idx ON analytics.site_events (event_type);
 CREATE INDEX IF NOT EXISTS site_events_path_idx ON analytics.site_events (path);

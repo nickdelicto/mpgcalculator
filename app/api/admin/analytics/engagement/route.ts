@@ -38,7 +38,8 @@ export async function GET(request: Request) {
         SELECT session_hash,
                (ARRAY_AGG(${col} ORDER BY created_at))[1] AS dimension,
                COUNT(*) AS page_count,
-               EXTRACT(EPOCH FROM (MAX(created_at) - MIN(created_at))) AS duration_sec
+               MIN(created_at) AS started,
+               LEAST(3600, EXTRACT(EPOCH FROM (GREATEST(MAX(created_at), MAX(COALESCE(last_seen_at, created_at))) - MIN(created_at)))) AS duration_sec
         FROM ${TABLE}
         WHERE ${s.where} AND session_hash IS NOT NULL
         GROUP BY session_hash
@@ -46,9 +47,9 @@ export async function GET(request: Request) {
       SELECT dimension,
              COUNT(*)::int AS sessions,
              ROUND(AVG(page_count)::numeric, 1)::float AS avg_pages,
-             ROUND(AVG(CASE WHEN page_count >= 2 THEN duration_sec END))::int AS avg_duration,
-             ROUND(100.0 * COUNT(*) FILTER (WHERE page_count = 1) / NULLIF(COUNT(*), 0))::int AS bounce_rate
-      FROM session_dim
+             ROUND(AVG(duration_sec))::int AS avg_duration,
+             ROUND(100.0 * COUNT(*) FILTER (WHERE page_count = 1 AND duration_sec < 10 AND NOT EXISTS (SELECT 1 FROM ${TABLE} t WHERE t.session_hash = x.session_hash AND t.event_type = 'tap' AND t.created_at >= x.started AND t.created_at <= x.started + INTERVAL '6 hours')) / NULLIF(COUNT(*), 0))::int AS bounce_rate
+      FROM session_dim x
       WHERE dimension IS NOT NULL
       GROUP BY dimension
       ORDER BY sessions DESC

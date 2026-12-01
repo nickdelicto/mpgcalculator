@@ -256,13 +256,33 @@ export async function POST(request: Request) {
         engaged: engaged === true,
         lastSeen: Date.now(),
       })
+      // Stamp the session's latest pageview so time on site is measured
+      // (one row update, only for pageviews from the last 6 hours).
+      await pool.query(
+        `UPDATE ${TABLE} SET last_seen_at = NOW() WHERE id = (
+           SELECT id FROM ${TABLE} WHERE session_hash = $1 AND event_type = 'pageview'
+             AND created_at > NOW() - INTERVAL '6 hours'
+           ORDER BY created_at DESC LIMIT 1)`,
+        [key],
+      ).catch(() => {})
       return ok()
     }
 
-    // session_end: just remove from the realtime store. Session duration is
-    // computed at query time from MIN/MAX(created_at).
+    // session_end: remove from the realtime store and stamp last_seen_at.
     if (eventType === 'session_end') {
-      if (sessionHash) activeSessions.delete(clean(sessionHash, 64) as string)
+      if (sessionHash) {
+        const key = clean(sessionHash, 64) as string
+        activeSessions.delete(key)
+        // Stamp the session's latest pageview so time on site is measured
+        // (one row update, only for pageviews from the last 6 hours).
+        await pool.query(
+          `UPDATE ${TABLE} SET last_seen_at = NOW() WHERE id = (
+             SELECT id FROM ${TABLE} WHERE session_hash = $1 AND event_type = 'pageview'
+               AND created_at > NOW() - INTERVAL '6 hours'
+             ORDER BY created_at DESC LIMIT 1)`,
+          [key],
+        ).catch(() => {})
+      }
       return ok()
     }
 
