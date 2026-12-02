@@ -77,6 +77,11 @@ export async function POST(req: NextRequest) {
       WHERE status = 'active' AND (last_sent_at IS NULL OR last_sent_at < NOW() - INTERVAL '6 days')
       ORDER BY last_sent_at NULLS FIRST, id LIMIT $1`, [max])
   const snap = getPriceSnapshot()
+  // EIA publishes Monday, but holiday weeks slip (Thanksgiving 2026 came out
+  // Tuesday afternoon). Never email last week's prices as news: if the data is
+  // more than 7 days old, skip; the Wednesday retry cron sends once it lands.
+  const ageDays = (Date.now() - new Date(`${snap.gasWeekOf}T00:00:00Z`).getTime()) / 86_400_000
+  if (!(ageDays <= 7)) return NextResponse.json({ sent: 0, stale: true, weekOf: snap.gasWeekOf, ageDays: Math.floor(ageDays) })
   if (dryRun) return NextResponse.json({ dryRun: true, wouldSend: rows.length, wouldPrune: pruned, weekOf: snap.gasWeekOf })
   let sent = 0, failed = 0
   for (const s of rows) {
