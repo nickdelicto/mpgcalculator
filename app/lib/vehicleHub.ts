@@ -321,6 +321,7 @@ async function loadClassStats(group: FamilyGroup, rows: HubRow[], index: Vehicle
 }
 
 const HUB_TTL_MS = 60 * 60 * 1000
+const HUB_CACHE_MAX = 400
 const hubCache = new Map<string, { at: number; promise: Promise<HubData | null> }>()
 
 async function buildHub(group: FamilyGroup, index: VehicleIndex): Promise<HubData | null> {
@@ -354,12 +355,12 @@ export function getHubData(group: FamilyGroup, index: VehicleIndex): Promise<Hub
   const now = Date.now()
   const hit = hubCache.get(group.hubSlug)
   if (hit && now - hit.at < HUB_TTL_MS) return hit.promise
+  if (hit) hubCache.delete(group.hubSlug)
   const promise = buildHub(group, index)
   hubCache.set(group.hubSlug, { at: now, promise })
   promise.catch(() => hubCache.delete(group.hubSlug))
-  if (hubCache.size > 2000) {
-    for (const [k, v] of hubCache) if (now - v.at >= HUB_TTL_MS) hubCache.delete(k)
-  }
+  // ~20 KB per hub: keep at most HUB_CACHE_MAX (Map keeps insertion order, so the first keys are the oldest)
+  while (hubCache.size > HUB_CACHE_MAX) hubCache.delete(hubCache.keys().next().value as string)
   return promise
 }
 
