@@ -6,15 +6,15 @@ import { getVehicleIndex, type FamilyGroup } from '../lib/vehicleIndexing'
 const YEARS_SHOWN = 2
 
 /**
- * Server-rendered, crawlable lists of the newest model years' main (keeper)
- * vehicle pages, grouped by make. Renders nothing if the vehicle index is
+ * Server-rendered, crawlable lists of the newest model years' model-year hub
+ * pages (/vehicles/2026-toyota-rav4-mpg), grouped by make. Renders nothing if the vehicle index is
  * unavailable.
  */
 export default async function VehicleDirectoryLinks() {
   const index = await getVehicleIndex()
   if (!index) return null
 
-  const years = [...new Set(index.groups.filter((g) => g.keeperIndexable).map((g) => g.year))]
+  const years = [...new Set(index.groups.filter((g) => g.indexable).map((g) => g.year))]
     .sort((a, b) => b - a)
     .slice(0, YEARS_SHOWN)
   if (years.length === 0) return null
@@ -24,7 +24,7 @@ export default async function VehicleDirectoryLinks() {
       {years.map((year) => {
         const byMake = new Map<string, FamilyGroup[]>()
         for (const g of index.groups) {
-          if (g.year !== year || !g.keeperIndexable) continue
+          if (g.year !== year || !g.indexable) continue
           let list = byMake.get(g.make)
           if (!list) byMake.set(g.make, (list = []))
           list.push(g)
@@ -39,7 +39,7 @@ export default async function VehicleDirectoryLinks() {
             <p className="text-gray-400 mb-6 font-heading">
               Official EPA fuel economy for {year} models
               {year === index.newestYear && years.length > 1 ? ' rated so far (EPA adds new models through the year)' : ''}.
-              Each page also links to the model&apos;s other trims and model years.
+              Each page compares every version of the model, its fuel cost and the previous model year.
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {makes.map((make) => (
@@ -50,12 +50,12 @@ export default async function VehicleDirectoryLinks() {
                       .get(make)!
                       .sort((a, b) => a.familyName.localeCompare(b.familyName))
                       .map((g) => (
-                        <li key={g.keeperSlug}>
+                        <li key={g.hubSlug}>
                           <Link
-                            href={`/vehicles/${g.keeperSlug}`}
+                            href={`/vehicles/${g.hubSlug}`}
                             className="text-blue-400 hover:text-blue-300 transition-colors"
                           >
-                            {year} {make} {g.familyName} MPG
+                            {year} {make} {g.familyName}
                           </Link>
                         </li>
                       ))}

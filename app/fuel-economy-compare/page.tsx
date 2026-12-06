@@ -63,7 +63,7 @@ export default function FuelEconomyComparePage() {
                     </li>
                     <li className="flex items-start">
                       <div className="mr-2 bg-blue-500 text-white rounded-full w-5 h-5 flex items-center justify-center mt-0.5 flex-shrink-0">✓</div>
-                      <span>Find & book hotels, attractions, and more along the way!&nbsp;&nbsp;<span className="text-gray-300 text-xs">(Coming soon)</span></span>
+                      <span>Find and book hotels, attractions and more along the way</span>
                     </li>
                   </ul>
                 </div>

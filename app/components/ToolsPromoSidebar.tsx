@@ -69,12 +69,12 @@ export default function ToolsPromoSidebar({ className = "", width = "lg:w-1/3" }
             <a href="/road-trip-cost-calculator" className="block">
               <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl shadow-lg overflow-hidden border border-indigo-400 hover:shadow-xl transition-all transform hover:-translate-y-1 cursor-pointer">
                 <div className="px-6 py-5">
-                  <div className="inline-block bg-yellow-400 text-indigo-900 font-bold text-xs px-3 py-1 rounded-full mb-3">UNDER DEVELOPMENT</div>
+                  <div className="inline-block bg-yellow-400 text-indigo-900 font-bold text-xs px-3 py-1 rounded-full mb-3">MOST POPULAR</div>
                   <h3 className="text-xl font-bold text-white mb-2">Road Trip Cost Calculator</h3>
-                  <p className="text-indigo-100 text-sm mb-4">Plan your journey, calculate fuel costs, and find routes & hotels with our interactive trip planner. <span className="italic">Some features coming soon!</span></p>
+                  <p className="text-indigo-100 text-sm mb-4">Map your route, see the fuel cost at this week&apos;s gas prices, and find hotels and things to do along the way.</p>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center font-semibold text-white hover:text-yellow-200 text-sm">
-                      Try beta version
+                      Plan your trip
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>

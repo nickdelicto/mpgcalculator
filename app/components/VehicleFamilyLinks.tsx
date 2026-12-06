@@ -33,7 +33,17 @@ export default function VehicleFamilyLinks({ currentSlug, group, years }: Props)
               {group.year} {familyLabel} Trims &amp; Versions
             </CardTitle>
             <p className="text-gray-400 text-sm mt-2">
-              The EPA rates {trims.length} versions of the {group.year} {familyLabel}. Compare the MPG of each one:
+              The {group.year} {familyLabel} is listed under {trims.length} model names.{' '}
+              {currentSlug === group.hubSlug ? (
+                'Open any version for its full EPA data.'
+              ) : (
+                <>
+                  <Link href={`/vehicles/${group.hubSlug}`} className="text-blue-400 hover:text-blue-300 underline">
+                    Compare them all on one page
+                  </Link>
+                  , or open a version below.
+                </>
+              )}
             </p>
           </CardHeader>
           <CardContent>
@@ -41,7 +51,7 @@ export default function VehicleFamilyLinks({ currentSlug, group, years }: Props)
               {trims.map((t) => {
                 const slug = vehicleSlug(t)
                 const isCurrent = slug === currentSlug
-                const isMain = slug === group.keeperSlug
+                const isMain = slug === group.hubSlug
                 return (
                   <li key={slug}>
                     {isCurrent ? (
@@ -54,7 +64,7 @@ export default function VehicleFamilyLinks({ currentSlug, group, years }: Props)
                         className="block rounded-lg border border-gray-700 px-3 py-2 text-blue-400 hover:border-blue-500 hover:text-blue-300 transition-colors"
                       >
                         {t.year} {t.make} {t.model} MPG
-                        {isMain && <span className="ml-1 text-xs text-gray-400">(main page)</span>}
+                        {isMain && <span className="ml-1 text-xs text-gray-400">(all versions)</span>}
                       </Link>
                     )}
                   </li>
@@ -85,7 +95,7 @@ export default function VehicleFamilyLinks({ currentSlug, group, years }: Props)
                 ) : (
                   <li key={y.year}>
                     <Link
-                      href={`/vehicles/${y.keeperSlug}`}
+                      href={`/vehicles/${y.hubSlug}`}
                       title={`${y.year} ${familyLabel} MPG`}
                       className="inline-block rounded-lg border border-gray-700 px-3 py-1 text-blue-400 hover:border-blue-500 hover:text-blue-300 transition-colors"
                     >

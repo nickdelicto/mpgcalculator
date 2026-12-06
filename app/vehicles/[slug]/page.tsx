@@ -14,7 +14,10 @@ import ToolsPromoSidebar from '../../components/ToolsPromoSidebar'
 import type { AmazonProduct } from '../../components/VehiclePageProducts'
 import VehicleFamilyLinks from '../../components/VehicleFamilyLinks'
 import VehicleEpaFacts, { VehicleTypeBadge } from '../../components/VehicleEpaFacts'
-import { getVehicleIndex, getIndexDecision, vehicleSlug } from '../../lib/vehicleIndexing'
+import VehicleHub from '../../components/VehicleHub'
+import { getVehicleIndex, getIndexDecision, vehicleSlug, familyYears as getFamilyYears } from '../../lib/vehicleIndexing'
+import { getHubData, hubCopy, hubFacts } from '../../lib/vehicleHub'
+import { unstable_noStore as noStore } from 'next/cache'
 
 // Helper function to determine if fuel type uses MPGe
 const usesMPGe = (fuelType: string): boolean => {
@@ -77,7 +80,24 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'
-  
+
+  // Model-year hub (e.g. /vehicles/2026-toyota-camry-mpg), see app/lib/vehicleIndexing.ts
+  const hub = await loadHub(resolvedParams.slug)
+  if (hub) {
+    const { copy, decision, group } = hub
+    const canonicalUrl = `${baseUrl}/vehicles/${group.hubSlug}`
+    return {
+      title: copy.title,
+      description: copy.description,
+      openGraph: { title: copy.title, description: copy.description, type: 'website', url: canonicalUrl, siteName: 'MPGCalculator.net' },
+      twitter: { card: 'summary', title: copy.title, description: copy.description },
+      alternates: { canonical: canonicalUrl },
+      robots: decision.indexable
+        ? { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 }
+        : { index: false, follow: true },
+    }
+  }
+
   // Fetch the complete vehicle data first
   const vehicles = await getVehicleData(resolvedParams.slug)
 
@@ -85,7 +105,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (vehicles.length === 0) notFound()
 
   // Index only the strong core (see app/lib/vehicleIndexing.ts). Trim pages stay
-  // live for users but are noindex,follow with a canonical to their keeper page.
+  // live for users but are noindex,follow with a canonical to their model-year hub.
   const indexDecision = getIndexDecision(vehicleSlug(vehicles[0]), await getVehicleIndex())
   const canonicalUrl = `${baseUrl}/vehicles/${indexDecision.canonicalSlug}`
 
@@ -158,6 +178,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         }
       : { index: false, follow: true },
   }
+}
+
+/**
+ * Hub page data when `slug` is a model-year hub, else null. DB errors are
+ * thrown (never turned into a 404).
+ */
+async function loadHub(slug: string) {
+  const index = await getVehicleIndex()
+  const group = index?.hubBySlug.get(slug.toLowerCase())
+  if (!index || !group) return null
+  noStore() // live gas/electricity prices; hub data itself is memoized for an hour
+  const data = await getHubData(group, index)
+  if (!data) return null
+  const facts = hubFacts(data)
+  return { index, group, data, facts, copy: hubCopy(data, facts), decision: getIndexDecision(group.hubSlug, index) }
 }
 
 async function getVehicleData(slug: string): Promise<Vehicle[]> {
@@ -251,8 +286,9 @@ export default async function VehiclePage({ params }: Props) {
 // Move the main content to a new component
 async function VehicleContent({ params }: Props) {
   const resolvedParams = await params
-  const vehicles = await getVehicleData(resolvedParams.slug)
-  
+  const hub = await loadHub(resolvedParams.slug)
+  const vehicles = hub ? [] : await getVehicleData(resolvedParams.slug)
+
   // Add this: Fetch products
   let products: AmazonProduct[] = []
   try {
@@ -265,6 +301,8 @@ async function VehicleContent({ params }: Props) {
     console.error('Failed to fetch Amazon products, continuing without them')
   }
 
+  if (hub) return <VehicleHub data={hub.data} facts={hub.facts} copy={hub.copy} products={products} />
+
   if (!vehicles.length) notFound()
 
   const [vehicle, ...variants] = vehicles
@@ -273,9 +311,7 @@ async function VehicleContent({ params }: Props) {
   const pageSlug = vehicleSlug(vehicle)
   const vehicleIndex = await getVehicleIndex()
   const familyGroup = vehicleIndex?.bySlug.get(pageSlug)
-  const familyYears = familyGroup
-    ? vehicleIndex?.byMakeFamily.get(`${familyGroup.make.toLowerCase()}|${familyGroup.family}`) ?? [familyGroup]
-    : []
+  const familyYears = familyGroup && vehicleIndex ? getFamilyYears(vehicleIndex, familyGroup) : []
   const similarVehicles = await getSimilarVehicles(vehicle)
   const bestCombinedMPG = getBestCombinedMPG(vehicle)
   const primaryMpgSuffix = usesMPGe(vehicle.fuelType1) ? 'MPGe' : 'MPG'
@@ -356,6 +392,16 @@ async function VehicleContent({ params }: Props) {
                 </div>
               )}
             </div>
+
+            {familyGroup && familyGroup.hubSlug !== pageSlug && (
+              <p className="mb-8 -mt-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-gray-700">
+                This is one version of the {familyGroup.year} {familyGroup.make} {familyGroup.familyName}.{' '}
+                <Link href={`/vehicles/${familyGroup.hubSlug}`} className="font-semibold text-blue-700 underline">
+                  Compare all {familyGroup.members.length > 1 ? `${familyGroup.members.length} versions` : 'versions'} of the {familyGroup.year} {familyGroup.make} {familyGroup.familyName}
+                </Link>{' '}
+                with fuel cost, class rankings and the previous model year.
+              </p>
+            )}
 
         {/* Quick Summary */}
         <Card className="bg-blue-900/90 border-blue-800/30 mb-8">

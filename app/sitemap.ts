@@ -6,11 +6,14 @@ import { getVehicleIndex, getIndexableSlugs } from './lib/vehicleIndexing'
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'
 
-// Only the strong core of vehicle pages is listed: one "keeper" page per
+// Only the strong core of vehicle pages is listed: one model-year hub per
 // model year + make + model family (2018+), plus every page that already earns
-// search impressions. All other vehicle pages are noindex — see app/lib/vehicleIndexing.ts.
+// search impressions. All other vehicle pages are noindex, see app/lib/vehicleIndexing.ts.
 // Stable lastmod: bump when the EPA vehicle data or the vehicle page template changes.
 const VEHICLE_PAGES_LASTMOD = new Date('2026-12-06')
+
+// The vehicle index is read from Postgres; rebuild the sitemap daily.
+export const revalidate = 86400
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const vehicleIndex = await getVehicleIndex()
