@@ -32,7 +32,7 @@ interface HotelArea {
   lng?: number
 }
 
-export default function RoadTripCalculator() {
+export default function RoadTripCalculator({ defaultPrices }: { defaultPrices?: { gasoline: number; diesel: number; electric?: number } } = {}) {
   // State for form inputs
   const [startLocation, setStartLocation] = useState('')
   const [endLocation, setEndLocation] = useState('')
@@ -808,7 +808,7 @@ export default function RoadTripCalculator() {
             </div>
             
             <div>
-              <RoadTripVehicleEfficiency onDataChange={handleVehicleEfficiencyChange} />
+              <RoadTripVehicleEfficiency onDataChange={handleVehicleEfficiencyChange} defaultPrices={defaultPrices} />
               {validationErrors.vehicleEfficiency && (
                       <div className="text-red-500 text-sm mt-2 flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">

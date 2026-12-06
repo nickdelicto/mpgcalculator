@@ -1,0 +1,636 @@
+{
+ "source": "U.S. Energy Information Administration (EIA), Form EIA-861 annual electric power industry report, Average Monthly Bill, Residential",
+ "sourceUrl": "https://www.eia.gov/electricity/data/eia861/",
+ "year": 2025,
+ "released": "October 7, 2026 (final data)",
+ "prevYear": 2024,
+ "prevSourceUrl": "https://www.eia.gov/electricity/sales_revenue_price/xls/table_5A.xlsx",
+ "states": {
+  "CT": {
+   "customers": 1581525,
+   "kwh": 704.3,
+   "cents": 29.31,
+   "bill": 206.46
+  },
+  "ME": {
+   "customers": 749232,
+   "kwh": 533.2,
+   "cents": 27.69,
+   "bill": 147.67
+  },
+  "MA": {
+   "customers": 2919186,
+   "kwh": 595.5,
+   "cents": 30.41,
+   "bill": 181.08
+  },
+  "NH": {
+   "customers": 658104,
+   "kwh": 639.9,
+   "cents": 24.53,
+   "bill": 156.94
+  },
+  "RI": {
+   "customers": 464880,
+   "kwh": 561.8,
+   "cents": 29.48,
+   "bill": 165.62
+  },
+  "VT": {
+   "customers": 313956,
+   "kwh": 591.5,
+   "cents": 22.79,
+   "bill": 134.78
+  },
+  "NJ": {
+   "customers": 3782913,
+   "kwh": 669.8,
+   "cents": 22.48,
+   "bill": 150.59
+  },
+  "NY": {
+   "customers": 7462709,
+   "kwh": 586.3,
+   "cents": 26.39,
+   "bill": 154.75
+  },
+  "PA": {
+   "customers": 5565993,
+   "kwh": 839.3,
+   "cents": 19.29,
+   "bill": 161.9
+  },
+  "IL": {
+   "customers": 5423184,
+   "kwh": 716.5,
+   "cents": 17.67,
+   "bill": 126.59
+  },
+  "IN": {
+   "customers": 3084075,
+   "kwh": 938.0,
+   "cents": 15.96,
+   "bill": 149.72
+  },
+  "MI": {
+   "customers": 4538580,
+   "kwh": 634.8,
+   "cents": 20.03,
+   "bill": 127.17
+  },
+  "OH": {
+   "customers": 5149883,
+   "kwh": 874.0,
+   "cents": 16.9,
+   "bill": 147.74
+  },
+  "WI": {
+   "customers": 2867572,
+   "kwh": 667.1,
+   "cents": 18.08,
+   "bill": 120.6
+  },
+  "IA": {
+   "customers": 1460591,
+   "kwh": 860.9,
+   "cents": 13.62,
+   "bill": 117.3
+  },
+  "KS": {
+   "customers": 1326779,
+   "kwh": 875.8,
+   "cents": 14.44,
+   "bill": 126.42
+  },
+  "MN": {
+   "customers": 2605558,
+   "kwh": 743.5,
+   "cents": 15.83,
+   "bill": 117.67
+  },
+  "MO": {
+   "customers": 2953515,
+   "kwh": 1037.5,
+   "cents": 13.3,
+   "bill": 137.97
+  },
+  "NE": {
+   "customers": 915758,
+   "kwh": 972.5,
+   "cents": 12.05,
+   "bill": 117.23
+  },
+  "ND": {
+   "customers": 400162,
+   "kwh": 1069.8,
+   "cents": 11.82,
+   "bill": 126.4
+  },
+  "SD": {
+   "customers": 446014,
+   "kwh": 984.1,
+   "cents": 13.32,
+   "bill": 131.1
+  },
+  "DE": {
+   "customers": 481801,
+   "kwh": 920.2,
+   "cents": 17.15,
+   "bill": 157.8
+  },
+  "DC": {
+   "customers": 324763,
+   "kwh": 638.9,
+   "cents": 21.92,
+   "bill": 140.05
+  },
+  "FL": {
+   "customers": 10682970,
+   "kwh": 1103.3,
+   "cents": 15.21,
+   "bill": 167.86
+  },
+  "GA": {
+   "customers": 4870227,
+   "kwh": 1076.6,
+   "cents": 14.74,
+   "bill": 158.7
+  },
+  "MD": {
+   "customers": 2471218,
+   "kwh": 944.5,
+   "cents": 19.53,
+   "bill": 184.42
+  },
+  "NC": {
+   "customers": 5162893,
+   "kwh": 1044.1,
+   "cents": 14.0,
+   "bill": 146.14
+  },
+  "SC": {
+   "customers": 2629290,
+   "kwh": 1066.5,
+   "cents": 15.12,
+   "bill": 161.21
+  },
+  "VA": {
+   "customers": 3684498,
+   "kwh": 1066.9,
+   "cents": 15.28,
+   "bill": 163.05
+  },
+  "WV": {
+   "customers": 866816,
+   "kwh": 1073.1,
+   "cents": 15.39,
+   "bill": 165.13
+  },
+  "AL": {
+   "customers": 2422981,
+   "kwh": 1145.4,
+   "cents": 16.09,
+   "bill": 184.31
+  },
+  "KY": {
+   "customers": 2088933,
+   "kwh": 1094.2,
+   "cents": 13.13,
+   "bill": 143.72
+  },
+  "MS": {
+   "customers": 1347948,
+   "kwh": 1183.8,
+   "cents": 14.03,
+   "bill": 166.05
+  },
+  "TN": {
+   "customers": 3199487,
+   "kwh": 1180.4,
+   "cents": 13.22,
+   "bill": 156.03
+  },
+  "AR": {
+   "customers": 1491030,
+   "kwh": 1075.7,
+   "cents": 12.87,
+   "bill": 138.42
+  },
+  "LA": {
+   "customers": 2156711,
+   "kwh": 1224.9,
+   "cents": 12.52,
+   "bill": 153.32
+  },
+  "OK": {
+   "customers": 1897462,
+   "kwh": 1064.1,
+   "cents": 13.21,
+   "bill": 140.52
+  },
+  "TX": {
+   "customers": 12794152,
+   "kwh": 1110.3,
+   "cents": 15.4,
+   "bill": 170.95
+  },
+  "AZ": {
+   "customers": 3203578,
+   "kwh": 1030.0,
+   "cents": 15.26,
+   "bill": 157.15
+  },
+  "CO": {
+   "customers": 2601457,
+   "kwh": 658.2,
+   "cents": 15.69,
+   "bill": 103.3
+  },
+  "ID": {
+   "customers": 887745,
+   "kwh": 932.7,
+   "cents": 11.83,
+   "bill": 110.36
+  },
+  "MT": {
+   "customers": 565902,
+   "kwh": 852.6,
+   "cents": 12.99,
+   "bill": 110.8
+  },
+  "NV": {
+   "customers": 1335581,
+   "kwh": 867.6,
+   "cents": 13.26,
+   "bill": 115.07
+  },
+  "NM": {
+   "customers": 946309,
+   "kwh": 637.5,
+   "cents": 14.85,
+   "bill": 94.65
+  },
+  "UT": {
+   "customers": 1305508,
+   "kwh": 761.0,
+   "cents": 13.02,
+   "bill": 99.06
+  },
+  "WY": {
+   "customers": 292568,
+   "kwh": 834.8,
+   "cents": 13.37,
+   "bill": 111.59
+  },
+  "CA": {
+   "customers": 14371581,
+   "kwh": 493.5,
+   "cents": 31.35,
+   "bill": 154.73
+  },
+  "OR": {
+   "customers": 1889290,
+   "kwh": 865.9,
+   "cents": 15.46,
+   "bill": 133.89
+  },
+  "WA": {
+   "customers": 3407725,
+   "kwh": 944.5,
+   "cents": 13.17,
+   "bill": 124.41
+  },
+  "AK": {
+   "customers": 301478,
+   "kwh": 563.7,
+   "cents": 26.11,
+   "bill": 147.18
+  },
+  "HI": {
+   "customers": 448869,
+   "kwh": 514.6,
+   "cents": 40.4,
+   "bill": 207.89
+  },
+  "US": {
+   "customers": 144800940,
+   "kwh": 874.3,
+   "cents": 17.23,
+   "bill": 150.68
+  }
+ },
+ "prevStates": {
+  "CT": {
+   "customers": 1552746,
+   "kwh": 694.6,
+   "cents": 28.75,
+   "bill": 199.66
+  },
+  "ME": {
+   "customers": 742549,
+   "kwh": 550.1,
+   "cents": 24.29,
+   "bill": 133.6
+  },
+  "MA": {
+   "customers": 2924535,
+   "kwh": 569.7,
+   "cents": 29.35,
+   "bill": 167.2
+  },
+  "NH": {
+   "customers": 652608,
+   "kwh": 619.0,
+   "cents": 23.4,
+   "bill": 144.87
+  },
+  "RI": {
+   "customers": 457383,
+   "kwh": 566.9,
+   "cents": 28.65,
+   "bill": 162.4
+  },
+  "VT": {
+   "customers": 323960,
+   "kwh": 573.7,
+   "cents": 21.9,
+   "bill": 125.66
+  },
+  "NJ": {
+   "customers": 3735638,
+   "kwh": 662.4,
+   "cents": 19.34,
+   "bill": 128.13
+  },
+  "NY": {
+   "customers": 7420214,
+   "kwh": 571.2,
+   "cents": 24.43,
+   "bill": 139.53
+  },
+  "PA": {
+   "customers": 5534580,
+   "kwh": 817.2,
+   "cents": 17.77,
+   "bill": 145.17
+  },
+  "IL": {
+   "customers": 5392477,
+   "kwh": 693.1,
+   "cents": 15.87,
+   "bill": 109.99
+  },
+  "IN": {
+   "customers": 3056216,
+   "kwh": 901.1,
+   "cents": 14.77,
+   "bill": 133.06
+  },
+  "MI": {
+   "customers": 4516367,
+   "kwh": 618.2,
+   "cents": 19.3,
+   "bill": 119.31
+  },
+  "OH": {
+   "customers": 5142108,
+   "kwh": 845.5,
+   "cents": 15.99,
+   "bill": 135.16
+  },
+  "WI": {
+   "customers": 2843874,
+   "kwh": 645.1,
+   "cents": 17.18,
+   "bill": 110.87
+  },
+  "IA": {
+   "customers": 1448818,
+   "kwh": 832.2,
+   "cents": 13.4,
+   "bill": 111.54
+  },
+  "KS": {
+   "customers": 1317095,
+   "kwh": 875.7,
+   "cents": 14.15,
+   "bill": 123.9
+  },
+  "MN": {
+   "customers": 2581180,
+   "kwh": 712.3,
+   "cents": 15.45,
+   "bill": 110.06
+  },
+  "MO": {
+   "customers": 2933914,
+   "kwh": 1000.6,
+   "cents": 12.91,
+   "bill": 129.18
+  },
+  "NE": {
+   "customers": 905415,
+   "kwh": 956.4,
+   "cents": 11.53,
+   "bill": 110.28
+  },
+  "ND": {
+   "customers": 397839,
+   "kwh": 1028.6,
+   "cents": 11.51,
+   "bill": 118.38
+  },
+  "SD": {
+   "customers": 433548,
+   "kwh": 993.8,
+   "cents": 12.86,
+   "bill": 127.81
+  },
+  "DE": {
+   "customers": 473508,
+   "kwh": 910.7,
+   "cents": 16.57,
+   "bill": 150.87
+  },
+  "DC": {
+   "customers": 318780,
+   "kwh": 639.4,
+   "cents": 17.71,
+   "bill": 113.23
+  },
+  "FL": {
+   "customers": 10443373,
+   "kwh": 1104.1,
+   "cents": 14.14,
+   "bill": 156.09
+  },
+  "GA": {
+   "customers": 4815501,
+   "kwh": 1074.0,
+   "cents": 14.08,
+   "bill": 151.25
+  },
+  "MD": {
+   "customers": 2451753,
+   "kwh": 928.8,
+   "cents": 17.86,
+   "bill": 165.87
+  },
+  "NC": {
+   "customers": 5067762,
+   "kwh": 1015.3,
+   "cents": 14.13,
+   "bill": 143.5
+  },
+  "SC": {
+   "customers": 2581882,
+   "kwh": 1050.4,
+   "cents": 14.23,
+   "bill": 149.51
+  },
+  "VA": {
+   "customers": 3654481,
+   "kwh": 1032.4,
+   "cents": 14.41,
+   "bill": 148.77
+  },
+  "WV": {
+   "customers": 866456,
+   "kwh": 1026.6,
+   "cents": 15.07,
+   "bill": 154.76
+  },
+  "AL": {
+   "customers": 2398172,
+   "kwh": 1143.2,
+   "cents": 15.18,
+   "bill": 173.5
+  },
+  "KY": {
+   "customers": 2077215,
+   "kwh": 1046.5,
+   "cents": 12.79,
+   "bill": 133.81
+  },
+  "MS": {
+   "customers": 1340459,
+   "kwh": 1155.9,
+   "cents": 13.39,
+   "bill": 154.83
+  },
+  "TN": {
+   "customers": 3166103,
+   "kwh": 1153.6,
+   "cents": 12.42,
+   "bill": 143.32
+  },
+  "AR": {
+   "customers": 1476944,
+   "kwh": 1048.4,
+   "cents": 12.32,
+   "bill": 129.13
+  },
+  "LA": {
+   "customers": 2147745,
+   "kwh": 1201.8,
+   "cents": 11.73,
+   "bill": 140.96
+  },
+  "OK": {
+   "customers": 1878818,
+   "kwh": 1079.1,
+   "cents": 12.24,
+   "bill": 132.05
+  },
+  "TX": {
+   "customers": 12547863,
+   "kwh": 1096.1,
+   "cents": 14.94,
+   "bill": 163.72
+  },
+  "AZ": {
+   "customers": 3134733,
+   "kwh": 1074.9,
+   "cents": 14.91,
+   "bill": 160.24
+  },
+  "CO": {
+   "customers": 2557732,
+   "kwh": 674.2,
+   "cents": 14.92,
+   "bill": 100.57
+  },
+  "ID": {
+   "customers": 868141,
+   "kwh": 943.8,
+   "cents": 11.52,
+   "bill": 108.73
+  },
+  "MT": {
+   "customers": 557432,
+   "kwh": 852.2,
+   "cents": 12.66,
+   "bill": 107.91
+  },
+  "NV": {
+   "customers": 1311755,
+   "kwh": 929.5,
+   "cents": 15.0,
+   "bill": 139.39
+  },
+  "NM": {
+   "customers": 936098,
+   "kwh": 654.1,
+   "cents": 14.2,
+   "bill": 92.88
+  },
+  "UT": {
+   "customers": 1272861,
+   "kwh": 774.2,
+   "cents": 12.22,
+   "bill": 94.57
+  },
+  "WY": {
+   "customers": 286475,
+   "kwh": 863.4,
+   "cents": 12.47,
+   "bill": 107.65
+  },
+  "CA": {
+   "customers": 14217180,
+   "kwh": 503.2,
+   "cents": 31.97,
+   "bill": 160.86
+  },
+  "OR": {
+   "customers": 1868012,
+   "kwh": 881.9,
+   "cents": 14.7,
+   "bill": 129.62
+  },
+  "WA": {
+   "customers": 3368978,
+   "kwh": 955.5,
+   "cents": 11.9,
+   "bill": 113.68
+  },
+  "AK": {
+   "customers": 298397,
+   "kwh": 578.3,
+   "cents": 24.82,
+   "bill": 143.54
+  },
+  "HI": {
+   "customers": 446512,
+   "kwh": 494.9,
+   "cents": 42.86,
+   "bill": 212.12
+  },
+  "US": {
+   "customers": 143144185,
+   "kwh": 863.3,
+   "cents": 16.48,
+   "bill": 142.26
+  }
+ }
+}

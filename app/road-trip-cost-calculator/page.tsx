@@ -1,5 +1,9 @@
 import { Metadata } from 'next'
-import { ROUTES, getRoute } from '../road-trip-cost/lib'
+import { ROUTES, getRoute, getGasPrices } from '../road-trip-cost/lib'
+import { getDieselPrices } from '../lib/fuelData'
+
+// Re-render daily so the default fuel prices follow the weekly EIA update
+export const revalidate = 86400
 import RoadTripPlannerGuide, { PLANNER_FAQS, plannerExample } from '../components/RoadTripPlannerGuide'
 import Link from 'next/link'
 import RoadTripCalculator from '../components/RoadTripCalculator'
@@ -189,7 +193,7 @@ export default function RoadTripCalculatorPage() {
               </div>
             </CardHeader>
             <CardContent className="pt-6 font-heading">
-              <RoadTripCalculator />
+              <RoadTripCalculator defaultPrices={{ gasoline: getGasPrices().prices.US, diesel: getDieselPrices().prices.US }} />
             </CardContent>
           </Card>
 

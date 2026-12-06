@@ -9,13 +9,15 @@ import { Info } from 'lucide-react'
 
 interface VehicleEfficiencyProps {
   onDataChange: (data: any) => void;
+  /** This week's national averages in $/gal (gas, diesel) and $/kWh (electric); falls back to fixed defaults */
+  defaultPrices?: { gasoline: number; diesel: number; electric?: number };
 }
 
 // Define the fuel type and unit system types
 type FuelType = 'gasoline' | 'diesel' | 'electric';
 type UnitSystem = 'imperial' | 'metric';
 
-export default function RoadTripVehicleEfficiency({ onDataChange }: VehicleEfficiencyProps) {
+export default function RoadTripVehicleEfficiency({ onDataChange, defaultPrices }: VehicleEfficiencyProps) {
   const [fuelType, setFuelType] = useState<FuelType>('gasoline')
   const [unitSystem, setUnitSystem] = useState<UnitSystem>('imperial')
   const [efficiency, setEfficiency] = useState('')
@@ -24,14 +26,16 @@ export default function RoadTripVehicleEfficiency({ onDataChange }: VehicleEffic
   
   // Set default fuel prices based on type and unit system
   useEffect(() => {
+    const LITERS_PER_GALLON = 3.78541
+    const p = defaultPrices
     const defaults = {
-      gasoline: { imperial: 3.50, metric: 0.92 },
-      diesel: { imperial: 3.75, metric: 0.99 },
-      electric: { imperial: 0.14, metric: 0.14 }
+      gasoline: { imperial: p?.gasoline ?? 3.50, metric: p ? p.gasoline / LITERS_PER_GALLON : 0.92 },
+      diesel: { imperial: p?.diesel ?? 3.75, metric: p ? p.diesel / LITERS_PER_GALLON : 0.99 },
+      electric: { imperial: p?.electric ?? 0.14, metric: p?.electric ?? 0.14 }
     }
     
     setFuelCost(defaults[fuelType][unitSystem].toFixed(2))
-  }, [fuelType, unitSystem])
+  }, [fuelType, unitSystem, defaultPrices])
   
   // Update parent component when values change
   useEffect(() => {

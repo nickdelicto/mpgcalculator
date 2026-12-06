@@ -1,0 +1,221 @@
+{
+ "source": "U.S. Energy Information Administration (EIA), Federal and state motor fuels taxes (Petroleum Marketing Monthly), July 2026 table, revised August 2026",
+ "sourceUrl": "https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx",
+ "effective": "July 2026",
+ "checkedAgainst": "Tax Foundation, State Gasoline and Diesel Tax Rates, July 2026 (matches for CA, PA, WA, TX, AK, OH, NY, FL, OR, MI, GA, AL; IL and IN differ by about 1 cent because EIA includes extra state fees)",
+ "note": "State tax = state excise plus other state taxes and fees per gallon (cents). Local and county taxes are not included. Federal: 18.4 cents gasoline, 24.4 cents diesel.",
+ "federal": {
+  "gas": 18.4,
+  "diesel": 24.4
+ },
+ "stateAverage": {
+  "gas": 33.76,
+  "diesel": 35.9
+ },
+ "states": {
+  "AL": {
+   "gas": 31.0,
+   "diesel": 32.75
+  },
+  "AK": {
+   "gas": 8.95,
+   "diesel": 8.95
+  },
+  "AZ": {
+   "gas": 19.0,
+   "diesel": 19.0
+  },
+  "AR": {
+   "gas": 25.0,
+   "diesel": 28.8
+  },
+  "CA": {
+   "gas": 73.64,
+   "diesel": 92.94
+  },
+  "CO": {
+   "gas": 30.18,
+   "diesel": 35.68
+  },
+  "CT": {
+   "gas": 25.0,
+   "diesel": 49.9
+  },
+  "DE": {
+   "gas": 23.0,
+   "diesel": 22.0
+  },
+  "DC": {
+   "gas": 35.7,
+   "diesel": 35.7
+  },
+  "FL": {
+   "gas": 40.1,
+   "diesel": 40.97
+  },
+  "GA": {
+   "gas": 34.05,
+   "diesel": 38.05
+  },
+  "HI": {
+   "gas": 18.5,
+   "diesel": 18.5
+  },
+  "ID": {
+   "gas": 33.0,
+   "diesel": 33.0
+  },
+  "IL": {
+   "gas": 71.7,
+   "diesel": 79.2
+  },
+  "IN": {
+   "gas": 64.5,
+   "diesel": 64.0
+  },
+  "IA": {
+   "gas": 30.0,
+   "diesel": 32.5
+  },
+  "KS": {
+   "gas": 25.03,
+   "diesel": 27.03
+  },
+  "KY": {
+   "gas": 26.4,
+   "diesel": 23.4
+  },
+  "LA": {
+   "gas": 20.93,
+   "diesel": 20.93
+  },
+  "ME": {
+   "gas": 31.45,
+   "diesel": 31.96
+  },
+  "MD": {
+   "gas": 46.81,
+   "diesel": 47.66
+  },
+  "MA": {
+   "gas": 27.56,
+   "diesel": 27.56
+  },
+  "MI": {
+   "gas": 53.4,
+   "diesel": 53.4
+  },
+  "MN": {
+   "gas": 32.7,
+   "diesel": 32.7
+  },
+  "MS": {
+   "gas": 24.4,
+   "diesel": 24.4
+  },
+  "MO": {
+   "gas": 29.99,
+   "diesel": 29.99
+  },
+  "MT": {
+   "gas": 33.75,
+   "diesel": 30.5
+  },
+  "NE": {
+   "gas": 32.7,
+   "diesel": 32.1
+  },
+  "NV": {
+   "gas": 23.8,
+   "diesel": 27.75
+  },
+  "NH": {
+   "gas": 23.75,
+   "diesel": 23.75
+  },
+  "NJ": {
+   "gas": 49.15,
+   "diesel": 56.15
+  },
+  "NM": {
+   "gas": 18.88,
+   "diesel": 22.87
+  },
+  "NY": {
+   "gas": 24.18,
+   "diesel": 22.38
+  },
+  "NC": {
+   "gas": 41.25,
+   "diesel": 41.25
+  },
+  "ND": {
+   "gas": 23.03,
+   "diesel": 23.03
+  },
+  "OH": {
+   "gas": 38.5,
+   "diesel": 47.0
+  },
+  "OK": {
+   "gas": 20.0,
+   "diesel": 20.0
+  },
+  "OR": {
+   "gas": 40.0,
+   "diesel": 40.0
+  },
+  "PA": {
+   "gas": 58.7,
+   "diesel": 74.1
+  },
+  "RI": {
+   "gas": 41.12,
+   "diesel": 41.12
+  },
+  "SC": {
+   "gas": 28.75,
+   "diesel": 28.75
+  },
+  "SD": {
+   "gas": 30.0,
+   "diesel": 30.0
+  },
+  "TN": {
+   "gas": 27.4,
+   "diesel": 28.4
+  },
+  "TX": {
+   "gas": 20.0,
+   "diesel": 20.0
+  },
+  "UT": {
+   "gas": 38.55,
+   "diesel": 38.55
+  },
+  "VT": {
+   "gas": 31.26,
+   "diesel": 33.0
+  },
+  "VA": {
+   "gas": 42.4,
+   "diesel": 43.5
+  },
+  "WA": {
+   "gas": 60.17,
+   "diesel": 63.17
+  },
+  "WV": {
+   "gas": 35.7,
+   "diesel": 35.7
+  },
+  "WI": {
+   "gas": 32.9,
+   "diesel": 32.9
+  },
+  "WY": {
+   "gas": 24.0,
+   "diesel": 24.0
+  }
+ }
+}

@@ -1,5 +1,6 @@
 import { getGasPrices, statePrice, STATE_NAMES, ROUTES } from '../road-trip-cost/lib'
 import { getPriceSnapshot } from '../lib/energyPrices'
+import { stateDiesel, getGasTaxes, getElectricBills } from '../lib/fuelData'
 
 export const STATE_LIST = Object.entries(STATE_NAMES).map(([ab, name]) => ({ ab, name, slug: name.toLowerCase().replace(/[^a-z]+/g, '-') }))
 export const stateBySlug = (slug: string) => STATE_LIST.find((s) => s.slug === slug)
@@ -22,7 +23,14 @@ export function stateData(ab: string) {
   const routes = ROUTES.filter((r) => r.from.state === ab || r.to.state === ab).sort((a, b) => a.distanceMi - b.distanceMi)
   const sharesRegion = sp.key !== ab
   const peers = sharesRegion ? STATE_LIST.filter((o) => o.ab !== ab && statePrice(gas, o.ab).key === sp.key).map((o) => o.name) : []
+  const diesel = stateDiesel(ab)
+  const taxes = getGasTaxes()
+  const tax = taxes.states[ab]
+  const bills = getElectricBills()
   return {
+    diesel: diesel.price, dieselBasis: diesel.basis, dieselOwnSeries: diesel.key === ab, dieselChange: diesel.prev !== null ? diesel.price - diesel.prev : null,
+    gasTax: tax.gas, dieselTax: tax.diesel, federalTax: taxes.federal, taxEffective: taxes.effective,
+    bill: bills.states[ab], billYear: bills.year,
     name: STATE_NAMES[ab], ab, gas: s.gas, basis: sp.basis, seriesKey: sp.key, sharesRegion, peers,
     weekOf: gas.weekOf, history: hist.map((p, i) => ({ week: weeks[i] ?? '', price: p })),
     change: prev !== null ? s.gas - prev : null,
@@ -35,4 +43,19 @@ export function stateData(ab: string) {
     gasMonthly: gasPerMile * TYPICAL.monthlyMiles, evMonthly: evPerMile * TYPICAL.monthlyMiles,
     routes,
   }
+}
+
+// "−14¢" / "+3¢" / "$1.02" style signed change in a price per gallon
+export function signedCents(d: number | null) {
+  if (d === null) return 'n/a'
+  if (Math.abs(d) < 0.005) return 'no change'
+  const sign = d > 0 ? '+' : '−'
+  return Math.abs(d) >= 0.995 ? `${sign}$${Math.abs(d).toFixed(2)}` : `${sign}${Math.abs(d * 100).toFixed(0)}¢`
+}
+export const changeClass = (d: number | null) => (d === null || Math.abs(d) < 0.005 ? 'text-gray-600' : d < 0 ? 'text-green-700' : 'text-red-700')
+// "down 65¢" / "up $1.02" / "unchanged"
+export function movedText(d: number | null) {
+  if (d === null) return 'n/a'
+  if (Math.abs(d) < 0.005) return 'unchanged'
+  return `${d > 0 ? 'up' : 'down'} ${signedCents(d).slice(1)}`
 }

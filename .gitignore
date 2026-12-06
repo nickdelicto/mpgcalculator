@@ -51,3 +51,5 @@ data/gas-prices.live.json
 .next-swaptest-old/
 data/electricity-prices.live.json
 data/eia-us-weekly.live.json
+data/diesel-prices.live.json
+data/eia-us-diesel-weekly.live.json

@@ -24,6 +24,10 @@ export function Footer() {
               <li><Link href="/road-trip-cost-calculator" className="hover:text-[#E77C00]">Road Trip Cost Calculator</Link></li>
               <li><Link href="/road-trip-cost" className="hover:text-[#E77C00]">Road Trip Costs by Route</Link></li>
               <li><Link href="/gas-prices" className="hover:text-[#E77C00]">Gas Prices by State</Link></li>
+              <li><Link href="/diesel-prices" className="hover:text-[#E77C00]">Diesel Prices</Link></li>
+              <li><Link href="/gas-prices/history" className="hover:text-[#E77C00]">Gas Price History</Link></li>
+              <li><Link href="/electricity-prices" className="hover:text-[#E77C00]">Average Electric Bill by State</Link></li>
+              <li><Link href="/electricity-cost-calculator" className="hover:text-[#E77C00]">Electricity Cost Calculator</Link></li>
               <li><Link href="/gas-price-alerts" className="hover:text-[#E77C00]">Weekly Gas Price Alerts</Link></li>
               <li><Link href="/ev-charging-cost-calculator" className="hover:text-[#E77C00]">EV Charging Cost Calculator</Link></li>
               <li><Link href="/car-rental-road-trips" className="hover:text-[#E77C00]">Fly and Drive Road Trips</Link></li>

@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import GasAlertBox from '../../components/GasAlertBox'
 import { SITE, usd, usd2, miles, prettyDate } from '../../road-trip-cost/lib'
-import { STATE_LIST, stateBySlug, stateData, TYPICAL } from '../lib'
+import { STATE_LIST, stateBySlug, stateData, TYPICAL, signedCents, movedText } from '../lib'
+import EnergyLinks from '../../components/EnergyLinks'
 
 export const revalidate = 86400
 export const dynamicParams = false
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = stateData(st.ab)
   const dir = d.change === null || Math.abs(d.change) < 0.005 ? 'flat' : d.change < 0 ? `down ${cents(d.change)}` : `up ${cents(d.change)}`
   const title = `${d.name} Gas Prices This Week ($${d.gas.toFixed(2)}) and EV Charging Cost`
-  const description = `Regular gas in ${d.name} averages ${usd2(d.gas)} a gallon this week, ${dir} from last week (EIA). Charging an EV at home costs about ${usd2(d.fullCharge)} for a full charge at ${d.elecCents.toFixed(1)}¢/kWh.`
+  const description = `Regular gas in ${d.name} averages ${usd2(d.gas)} a gallon this week, ${dir} from last week (EIA). Diesel ${usd2(d.diesel)}, state gas tax ${d.gasTax.toFixed(2)}¢ a gallon, and a full EV charge at home about ${usd2(d.fullCharge)}.`
   const url = `${SITE}/gas-prices/${st.slug}`
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'article', siteName: 'MPGCalculator.net' } }
 }
@@ -63,6 +64,8 @@ export default async function StateGasPage({ params }: Props) {
   const faqs = [
     { q: `What is the average gas price in ${d.name} this week?`, a: `Regular gasoline averages ${usd2(d.gas)} a gallon in ${d.name} for the EIA week of ${prettyDate(d.weekOf)}. ${basisNote}` },
     { q: `Are gas prices going up or down in ${d.name}?`, a: `This week's price is ${dirText} from last week${trendText ? ` and ${trendText}` : ''}.` },
+    { q: `What is the gas tax in ${d.name}?`, a: `${d.name} charges ${d.gasTax.toFixed(2)}¢ a gallon in state taxes and fees on gasoline and ${d.dieselTax.toFixed(2)}¢ on diesel (EIA, ${d.taxEffective}). With the federal tax of ${d.federalTax.gas}¢ (${d.federalTax.diesel}¢ for diesel) that makes ${(d.gasTax + d.federalTax.gas).toFixed(2)}¢ a gallon of gas and ${(d.dieselTax + d.federalTax.diesel).toFixed(2)}¢ a gallon of diesel, before any local taxes.` },
+    { q: `What is the average diesel price in ${d.name}?`, a: `Diesel averages ${usd2(d.diesel)} a gallon this week (${d.dieselOwnSeries ? `${d.name} average` : d.dieselBasis}${d.dieselChange !== null ? `, ${movedText(d.dieselChange)} from last week` : ''}).${d.dieselOwnSeries ? '' : ` The EIA publishes weekly diesel prices for regions rather than for ${d.name} itself.`}` },
     { q: `How much does it cost to charge an electric car at home in ${d.name}?`, a: `Homes in ${d.name} pay about ${d.elecCents.toFixed(1)}¢ per kWh (EIA, ${d.elecPeriod})${d.elecCentsPrevYear !== null && d.elecPrevPeriod ? `, compared with ${d.elecCentsPrevYear.toFixed(1)}¢ in ${d.elecPrevPeriod}` : ''}. A full ${TYPICAL.batteryKwh} kWh charge costs about ${usd2(d.fullCharge)}${d.fullChargePrevYear !== null ? ` (${usd2(d.fullChargePrevYear)} a year earlier)` : ''}, or roughly ${(d.evPerMile * 100).toFixed(1)}¢ a mile at ${TYPICAL.evMiPerKwh} miles per kWh.` },
     { q: `Is it cheaper to drive an EV or a gas car in ${d.name}?`, a: `At this week's prices, ${TYPICAL.monthlyMiles.toLocaleString()} miles a month costs about ${usd(d.gasMonthly)} in a ${TYPICAL.gasMpg} MPG gas car and ${usd(d.evMonthly)} in an EV charged at home${evSave > 0 ? `, so the EV saves about ${usd(evSave)} a month` : ''}. Public fast charging usually costs 2 to 3 times more than home charging.` },
   ]
@@ -106,6 +109,31 @@ export default async function StateGasPage({ params }: Props) {
         <p className="text-gray-600 mb-4 text-sm">Weekly average regular gas price ({d.basis}), last {d.history.length} weeks.</p>
         <Bars data={d.history} />
         <p className="text-xs text-gray-500 mt-3">{basisNote} Source: U.S. Energy Information Administration.</p>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-heading font-bold text-gray-900 mb-3">Diesel, gas tax and electric bills in {d.name}</h2>
+        <div className="grid sm:grid-cols-3 gap-3">
+          <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-4">
+            <div className="text-xs uppercase tracking-wide text-gray-500">Diesel</div>
+            <div className="text-2xl font-bold text-blue-800">{usd2(d.diesel)}</div>
+            <div className="text-xs text-gray-500 mt-1">{d.dieselChange !== null ? `${signedCents(d.dieselChange)} from last week, ` : ''}{d.dieselOwnSeries ? `${d.name} average` : d.dieselBasis}</div>
+          </div>
+          <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-4">
+            <div className="text-xs uppercase tracking-wide text-gray-500">State gas tax</div>
+            <div className="text-2xl font-bold text-blue-800">{d.gasTax.toFixed(2)}¢</div>
+            <div className="text-xs text-gray-500 mt-1">per gallon, {(d.gasTax + d.federalTax.gas).toFixed(2)}¢ with federal. Diesel {d.dieselTax.toFixed(2)}¢</div>
+          </div>
+          <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-4">
+            <div className="text-xs uppercase tracking-wide text-gray-500">Average electric bill</div>
+            <div className="text-2xl font-bold text-blue-800">{usd2(d.bill.bill)}</div>
+            <div className="text-xs text-gray-500 mt-1">a month for {Math.round(d.bill.kwh).toLocaleString('en-US')} kWh ({d.billYear} average)</div>
+          </div>
+        </div>
+        <p className="text-xs text-gray-500 mt-2">
+          Diesel: EIA weekly on-highway diesel price. Taxes: EIA state motor fuel taxes, {d.taxEffective}, not counting local taxes. Electric bill: EIA-861 average residential bill, {d.billYear}.{' '}
+          <Link href="/diesel-prices" className="underline">Diesel prices</Link> · <Link href="/electricity-prices" className="underline">Electric bills by state</Link> · <Link href="/electricity-cost-calculator" className="underline">Electricity cost calculator</Link>
+        </p>
       </section>
 
       <section className="mb-10">
@@ -158,8 +186,11 @@ export default async function StateGasPage({ params }: Props) {
 
       <p className="text-sm text-gray-600">
         <Link href="/gas-prices" className="text-blue-700 underline">Gas prices in every state</Link> ·{' '}
+        <Link href="/gas-prices/history" className="text-blue-700 underline">Gas price history</Link> ·{' '}
         <Link href="/road-trip-cost" className="text-blue-700 underline">Road trip gas costs</Link>
       </p>
+
+      <EnergyLinks current="" />
     </div>
   )
 }

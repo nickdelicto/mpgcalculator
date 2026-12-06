@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import EvChargeCalculator from '../components/EvChargeCalculator'
 import GasAlertBox from '../components/GasAlertBox'
+import EnergyLinks from '../components/EnergyLinks'
 import { getPriceSnapshot } from '../lib/energyPrices'
 import { STATE_LIST } from '../gas-prices/lib'
 
@@ -95,6 +96,7 @@ export default function EvChargingPage() {
         Thinking about switching? The <Link href="/fuel-savings-calculator" className="text-blue-700 underline">Fuel Savings Calculator</Link> compares two cars
         over a year, and <Link href="/gas-prices" className="text-blue-700 underline">gas prices by state</Link> shows gas and EV costs side by side.
       </p>
+      <EnergyLinks current="/ev-charging-cost-calculator" />
     </div>
   )
 }
