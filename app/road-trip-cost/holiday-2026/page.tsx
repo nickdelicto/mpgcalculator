@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE, DEFAULT_VEHICLE, VEHICLE_TYPES, getGasPrices, usd, usd2, miles, hm, prettyDate, STATE_NAMES } from '../lib'
+import { SITE, DEFAULT_VEHICLE, VEHICLE_TYPES, VEHICLE_TYPES_YEARS, getGasPrices, usd, usd2, miles, hm, prettyDate, STATE_NAMES } from '../lib'
 import GasAlertBox from '../../components/GasAlertBox'
 import PriceChart from '../PriceChart'
 import { REPORT, reportStats, chartSeries, holidayRoutes, medianRouteCost } from './data'
@@ -231,7 +231,7 @@ export default function HolidayReport() {
         <p>
           Gas prices: EIA weekly U.S. average retail price of regular gasoline (series EMM_EPMR_PTE_NUS_DPG) and EIA weekly state/regional series.
           &quot;Thanksgiving week&quot; is the EIA week (dated Monday) containing Thanksgiving Day. Route distances and times: OpenRouteService on
-          OpenStreetMap data; gas cost uses the EIA price for each state the route passes through and the EPA combined MPG average of 2024–2025
+          OpenStreetMap data; gas cost uses the EIA price for each state the route passes through and the EPA combined MPG average of {VEHICLE_TYPES_YEARS}
           midsize sedans ({DEFAULT_VEHICLE.mpg} MPG). The &quot;vs 2025&quot; column applies the change in the national average to the same number of gallons.
           Tolls, parking and lodging are not included.
         </p>

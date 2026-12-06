@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import GasAlertBox from '../../components/GasAlertBox'
 import PriceChart from '../PriceChart'
-import { SITE, DEFAULT_VEHICLE, usd, usd2, miles, hm, prettyDate } from '../lib'
+import { SITE, DEFAULT_VEHICLE, VEHICLE_TYPES_YEARS, usd, usd2, miles, hm, prettyDate } from '../lib'
 import { XMAS, xmasStats, xmasRoutes, chartWeeks } from './data'
 
 export const revalidate = 86400
@@ -196,7 +196,7 @@ export default function ChristmasReport() {
         <p>
           Gas prices are the EIA weekly U.S. average retail price of regular gasoline (series EMM_EPMR_PTE_NUS_DPG). &quot;Christmas week&quot; is the EIA
           week (dated Monday) containing December 25. Until EIA publishes Christmas week 2026, the page compares the latest week instead. Route costs use
-          OpenRouteService routes on OpenStreetMap data, EIA state or regional prices for each state on the route, and the EPA average for 2024 and 2025
+          OpenRouteService routes on OpenStreetMap data, EIA state or regional prices for each state on the route, and the EPA average for {VEHICLE_TYPES_YEARS}
           midsize sedans ({DEFAULT_VEHICLE.mpg} MPG). Tolls, parking and lodging are not included. See also our{' '}
           <Link href="/road-trip-cost/holiday-2026" className="text-blue-700 underline">Thanksgiving 2026 report</Link> and{' '}
           <Link href="/gas-prices" className="text-blue-700 underline">gas prices by state</Link>.

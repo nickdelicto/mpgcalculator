@@ -10,7 +10,7 @@ const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'
 // model year + make + model family (2018+), plus every page that already earns
 // search impressions. All other vehicle pages are noindex — see app/lib/vehicleIndexing.ts.
 // Stable lastmod: bump when the EPA vehicle data or the vehicle page template changes.
-const VEHICLE_PAGES_LASTMOD = new Date('2026-11-26')
+const VEHICLE_PAGES_LASTMOD = new Date('2026-12-06')
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const vehicleIndex = await getVehicleIndex()

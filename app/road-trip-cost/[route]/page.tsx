@@ -7,7 +7,7 @@ import RentalOffers from '../../components/RentalOffers'
 import { AIRPORTS } from '../../car-rental-road-trips/airports'
 import { generateStay22AllezLink } from '../../utils/stay22'
 import {
-  ROUTES, SITE, getRoute, getGasPrices, routeCost, relatedRoutes, DEFAULT_VEHICLE,
+  ROUTES, SITE, getRoute, getGasPrices, routeCost, relatedRoutes, DEFAULT_VEHICLE, VEHICLE_TYPES_YEARS,
   usd, usd2, miles, hm, cityName, prettyDate, type RouteRec, type Place,
 } from '../lib'
 
@@ -193,7 +193,7 @@ export default async function RouteCostPage({ params }: Props) {
         <h2 className="text-2xl font-heading font-bold text-gray-900 mb-2">Gas cost by vehicle type</h2>
         <p className="text-gray-600 mb-4">
           Using a distance-weighted average of {usd2(avgPrice)}/gal for regular gas along this route and the EPA combined MPG average
-          of 2024–2025 models in each class.
+          of {VEHICLE_TYPES_YEARS} models in each class.
         </p>
         <div className="overflow-x-auto bg-white rounded-xl border border-blue-100 shadow-sm">
           <table className="w-full text-sm">

@@ -229,7 +229,7 @@ export function getIndexableSlugs(index: VehicleIndex | null): string[] {
 }
 
 // ---------------------------------------------------------------------------
-// Data loading (server only). /api/vehicles/all is ~1 MB / 18.7k rows; it is
+// Data loading (server only). /api/vehicles/all is ~1.2 MB / ~21k rows; it is
 // cached in the Next data cache for a day and memoized per process.
 // ---------------------------------------------------------------------------
 

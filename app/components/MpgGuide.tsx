@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getGasPrices, VEHICLE_TYPES, prettyDate } from '../road-trip-cost/lib'
+import { getGasPrices, VEHICLE_TYPES, VEHICLE_TYPES_YEARS, prettyDate } from '../road-trip-cost/lib'
 
 // Homepage guide: "how to calculate miles per gallon", good MPG, cost per mile at this
 // week's EIA price, FAQ. Server component; numbers come from EIA + our EPA vehicle data.
@@ -14,7 +14,7 @@ export default function MpgGuide() {
   const faqs = [
     { q: 'How do I calculate miles per gallon?', a: `Divide the miles you drove by the gallons it took to refill the tank. For example, ${example.miles} miles on ${example.gallons} gallons is ${example.miles} ÷ ${example.gallons} = ${exMpg.toFixed(1)} MPG. Fill the tank completely both times so the gallons match the miles.` },
     { q: 'How do I work out the gas cost of a trip?', a: `Divide the trip distance by your car's MPG to get gallons, then multiply by the price per gallon. A 300-mile drive in a 30 MPG car uses 10 gallons, about $${(10 * us).toFixed(2)} at this week's U.S. average of $${us.toFixed(2)}. Our Road Trip Cost Calculator does this for any route, using gas prices for each state you drive through.` },
-    { q: 'What is good gas mileage?', a: `It depends on the type of vehicle. In our EPA data for 2024 and 2025 models, the average is about ${VEHICLE_TYPES.find((v) => v.key === 'midsize')!.mpg} MPG for a midsize sedan, ${VEHICLE_TYPES.find((v) => v.key === 'smallsuv')!.mpg} MPG for a small SUV, ${VEHICLE_TYPES.find((v) => v.key === 'pickup')!.mpg} MPG for a full-size pickup and ${VEHICLE_TYPES.find((v) => v.key === 'hybrid')!.mpg} MPG for a hybrid car. Beating the average for your class is good.` },
+    { q: 'What is good gas mileage?', a: `It depends on the type of vehicle. In our EPA data for ${VEHICLE_TYPES_YEARS} models, the average is about ${VEHICLE_TYPES.find((v) => v.key === 'midsize')!.mpg} MPG for a midsize sedan, ${VEHICLE_TYPES.find((v) => v.key === 'smallsuv')!.mpg} MPG for a small SUV, ${VEHICLE_TYPES.find((v) => v.key === 'pickup')!.mpg} MPG for a full-size pickup and ${VEHICLE_TYPES.find((v) => v.key === 'hybrid')!.mpg} MPG for a hybrid car. Beating the average for your class is good.` },
     { q: 'How do I convert MPG to liters per 100 km?', a: 'Divide 235.21 by your MPG. For example, 30 MPG is 235.21 ÷ 30 = 7.8 L/100km. To go the other way, divide 235.21 by the L/100km figure.' },
     { q: 'What does MPG mean for an electric car?', a: 'Electric cars are rated in MPGe, miles per gallon equivalent, where 33.7 kWh of electricity counts as one gallon of gas. What you actually pay depends on your electricity price, which you can check in our EV charging cost calculator.' },
   ]
@@ -69,7 +69,7 @@ export default function MpgGuide() {
       </p>
 
       <h2 className={h2}>What is good gas mileage?</h2>
-      <p>Good depends on what you drive. These are the EPA combined averages for 2024 and 2025 models in our vehicle database:</p>
+      <p>Good depends on what you drive. These are the EPA combined averages for {VEHICLE_TYPES_YEARS} models in our vehicle database:</p>
       <div className="overflow-x-auto bg-white rounded-xl border border-blue-100 shadow-sm">
         <table className="w-full text-sm">
           <thead className="bg-blue-50 text-gray-700"><tr><th className="text-left p-3">Vehicle type</th><th className="text-right p-3">Average MPG</th><th className="text-left p-3 hidden sm:table-cell">Examples</th></tr></thead>

@@ -77,14 +77,18 @@ export function statePrice(gas: GasPrices, st: string): { price: number; basis: 
   return { price: gas.prices.US, basis: REGION_NAME.US, key: 'US' }
 }
 
-// ---------- vehicles: EPA combined MPG averages of 2024–2025 gasoline models (from our EPA database) ----------
+// ---------- vehicles: EPA combined MPG averages of 2025 and 2026 gasoline models (from our EPA database) ----------
+// Recomputed 2026-12-06 after the EPA data refresh: mean comb08 of gasoline rows (no plug-ins) by EPA class
+// (Midsize Cars, Compact Cars, Small/Standard Sport Utility, Minivan, Standard Pickup), "Hybrid" in the
+// model name excluded; the hybrid row is the mean of car-class models named "Hybrid".
+export const VEHICLE_TYPES_YEARS = '2025 and 2026'
 export const VEHICLE_TYPES = [
-  { key: 'hybrid', label: 'Hybrid car', mpg: 46.5, example: 'e.g. Camry Hybrid, Prius' },
-  { key: 'midsize', label: 'Midsize sedan', mpg: 28.2, example: 'e.g. Accord, Camry' },
-  { key: 'compact', label: 'Compact car', mpg: 27.5, example: 'e.g. Civic, Corolla' },
-  { key: 'smallsuv', label: 'Small SUV / crossover', mpg: 25.4, example: 'e.g. RAV4, CR-V' },
-  { key: 'minivan', label: 'Minivan', mpg: 25.3, example: 'e.g. Odyssey, Pacifica' },
-  { key: 'largesuv', label: 'Large SUV', mpg: 19.0, example: 'e.g. Tahoe, Expedition' },
+  { key: 'hybrid', label: 'Hybrid car', mpg: 47.8, example: 'e.g. Camry Hybrid, Prius' },
+  { key: 'midsize', label: 'Midsize sedan', mpg: 30.1, example: 'e.g. Accord, Camry' },
+  { key: 'compact', label: 'Compact car', mpg: 27.7, example: 'e.g. Civic, Corolla' },
+  { key: 'smallsuv', label: 'Small SUV / crossover', mpg: 25.6, example: 'e.g. RAV4, CR-V' },
+  { key: 'minivan', label: 'Minivan', mpg: 25.4, example: 'e.g. Odyssey, Pacifica' },
+  { key: 'largesuv', label: 'Large SUV', mpg: 19.2, example: 'e.g. Tahoe, Expedition' },
   { key: 'pickup', label: 'Full-size pickup', mpg: 18.1, example: 'e.g. F-150, Silverado' },
 ] as const
 export const DEFAULT_VEHICLE = VEHICLE_TYPES[1] // midsize sedan

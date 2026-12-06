@@ -13,6 +13,7 @@ import VehiclePageProducts from '../../components/VehiclePageProducts'
 import ToolsPromoSidebar from '../../components/ToolsPromoSidebar'
 import type { AmazonProduct } from '../../components/VehiclePageProducts'
 import VehicleFamilyLinks from '../../components/VehicleFamilyLinks'
+import VehicleEpaFacts, { VehicleTypeBadge } from '../../components/VehicleEpaFacts'
 import { getVehicleIndex, getIndexDecision, vehicleSlug } from '../../lib/vehicleIndexing'
 
 // Helper function to determine if fuel type uses MPGe
@@ -349,6 +350,11 @@ async function VehicleContent({ params }: Props) {
               <p className="text-blue-200 font-heading relative z-10">
                 MPG & Fuel Economy Data
               </p>
+              {vehicle.atvType && (
+                <div className="mt-3 relative z-10">
+                  <VehicleTypeBadge vehicle={vehicle} />
+                </div>
+              )}
             </div>
 
         {/* Quick Summary */}
@@ -438,6 +444,9 @@ async function VehicleContent({ params }: Props) {
           </Card>
           )}
         </div>
+
+        {/* EPA range, charging, annual fuel cost (vehicle_data.vehicle_extra) */}
+        <VehicleEpaFacts vehicle={vehicle} />
 
         {/* Alternative Fuel Section */}
         {vehicle.fuelType2 && (vehicle.combA08 || vehicle.cityA08 || vehicle.highwayA08) && (
@@ -633,9 +642,13 @@ async function VehicleContent({ params }: Props) {
           </h2>
             <div className="prose prose-invert max-w-none text-gray-600">
               <p>
-                This {vehicle.VClass.toLowerCase()} features a {vehicle.displ}L {
-                  vehicle.cylinders ? `${vehicle.cylinders}-cylinder` : ''
-                } engine, paired with a {vehicle.trany.toLowerCase()} transmission and {vehicle.drive.toLowerCase()} drivetrain.
+                {vehicle.displ ? (
+                  <>This {vehicle.VClass.toLowerCase()} features a {vehicle.displ}L {
+                    vehicle.cylinders ? `${vehicle.cylinders}-cylinder` : ''
+                  } engine, paired with a {vehicle.trany.toLowerCase()} transmission and {vehicle.drive.toLowerCase()} drivetrain.</>
+                ) : (
+                  <>This {vehicle.VClass.toLowerCase()} is {vehicle.fuelType1 === 'Hydrogen' ? 'powered by a hydrogen fuel cell' : 'fully electric'}{vehicle.evMotor ? ` (${vehicle.evMotor} motor)` : ''}, with a {vehicle.trany.toLowerCase()} transmission and {vehicle.drive.toLowerCase()} drivetrain.</>
+                )}
                 {vehicle.startStop === 'Y' && ' It includes start-stop technology to improve fuel efficiency in city driving conditions.'}
                 {vehicle.sCharger === 'S' && ' The engine is supercharged for enhanced performance.'}
                 {vehicle.tCharger === 'T' && ' Plus it has a turbocharged engine for improved power and efficiency.'}
@@ -975,9 +988,13 @@ async function VehicleContent({ params }: Props) {
                     </h3>
                     <div className="prose prose-invert max-w-none text-gray-600">
                       <p>
-                        This {variant.VClass.toLowerCase()} with {differentiator.toLowerCase()} features a {variant.displ}L {
-                          variant.cylinders ? `${variant.cylinders}-cylinder` : ''
-                        } engine and {variant.drive.toLowerCase()} drivetrain.
+                        {variant.displ ? (
+                          <>This {variant.VClass.toLowerCase()} with {differentiator.toLowerCase()} features a {variant.displ}L {
+                            variant.cylinders ? `${variant.cylinders}-cylinder` : ''
+                          } engine and {variant.drive.toLowerCase()} drivetrain.</>
+                        ) : (
+                          <>This {variant.fuelType1 === 'Hydrogen' ? 'fuel cell' : 'electric'} {variant.VClass.toLowerCase()} with {differentiator.toLowerCase()} has {variant.drive.toLowerCase()}{variant.rangeMi ? ` and an EPA range of ${variant.rangeMi} miles` : ''}.</>
+                        )}
                         {variant.startStop === 'Y' && ' It includes start-stop technology to improve fuel efficiency in city driving conditions.'}
                         {variant.sCharger === 'S' && ' The engine is supercharged for enhanced performance.'}
                         {variant.tCharger === 'T' && ' And it has a turbocharged engine for improved power and efficiency.'}

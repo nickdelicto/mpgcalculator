@@ -75,6 +75,18 @@ const nextConfig = {
         destination: '/blog',
         permanent: false, // 307 temporary redirect
       },
+      // Saab model names Excel had turned into dates in the original EPA import
+      // ("9-3" -> "3-Sep", "9-5" -> "5-Sep"). Fixed by scripts/update-epa-vehicles.mjs.
+      ...[
+        ['3-sep', '9-3', [2000, 2001, 2002]],
+        ['5-sep', '9-5', [2000, 2001, 2002, 2003, 2004, 2005, 2006]],
+      ].flatMap(([from, to, years]) =>
+        years.map((y) => ({
+          source: `/vehicles/${y}-saab-${from}-mpg`,
+          destination: `/vehicles/${y}-saab-${to}-mpg`,
+          statusCode: 301,
+        }))
+      ),
       // You can add more legacy URL redirects here if needed
     ]
   }

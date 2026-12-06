@@ -33,6 +33,7 @@ export async function GET(request: Request) {
   try {
     const query = `
       SELECT 
+        v.id,
         year,
         make,
         model,
@@ -68,8 +69,20 @@ export async function GET(request: Request) {
           ELSE co2a 
         END, NULL) as "co2A",
         NULLIF(ghgscore, -1) as "ghgScore",
-        NULLIF(ghgscorea, -1) as "ghgScoreA"
-       FROM vehicles 
+        NULLIF(ghgscorea, -1) as "ghgScoreA",
+        -- Extra EPA fields (vehicle_data.vehicle_extra, filled by scripts/update-epa-vehicles.mjs)
+        NULLIF(e.atv_type, '') as "atvType",
+        e.ev_motor as "evMotor",
+        CAST(NULLIF(e.range_mi, 0) AS NUMERIC) as "rangeMi",
+        NULLIF(e.range_a, '') as "rangeA",
+        CAST(NULLIF(e.charge240, 0) AS NUMERIC) as "charge240",
+        CAST(NULLIF(e.charge120, 0) AS NUMERIC) as "charge120",
+        CAST(NULLIF(e.comb_e, 0) AS NUMERIC) as "combE",
+        NULLIF(e.fuel_cost08, 0) as "fuelCost08",
+        e.you_save_spend as "youSaveSpend",
+        NULLIF(e.fe_score, -1) as "feScore"
+       FROM vehicles v
+       LEFT JOIN vehicle_data.vehicle_extra e ON e.vehicle_id = v.id
        WHERE LOWER(make) = LOWER($1)
        AND normalized_model = TRIM(
          REGEXP_REPLACE(
@@ -77,7 +90,8 @@ export async function GET(request: Request) {
            '\\s+', ' ', 'g'
          )
        )
-       AND year::text = $3`
+       AND year::text = $3
+       ORDER BY v.id`
     const values = [make, model, year]
 
     const { rows } = await client.query(query, values)

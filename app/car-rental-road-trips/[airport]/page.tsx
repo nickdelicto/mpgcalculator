@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import GasAlertBox from '../../components/GasAlertBox'
-import { SITE, usd, usd2, miles, hm, prettyDate, VEHICLE_TYPES, STATE_NAMES } from '../../road-trip-cost/lib'
+import { SITE, usd, usd2, miles, hm, prettyDate, VEHICLE_TYPES, VEHICLE_TYPES_YEARS, STATE_NAMES } from '../../road-trip-cost/lib'
 import { STATE_LIST } from '../../gas-prices/lib'
 import { AIRPORTS, getAirport, airportTrips, airportGas, airportRentalLink } from '../airports'
 
@@ -101,7 +101,7 @@ export default async function AirportPage({ params }: Props) {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-500 mt-2">Round trip gas only, using EPA averages for 2024 and 2025 models ({compact.mpg} MPG compact, {suv.mpg} MPG small SUV). Rental rates, tolls and parking are extra.</p>
+        <p className="text-xs text-gray-500 mt-2">Round trip gas only, using EPA averages for {VEHICLE_TYPES_YEARS} models ({compact.mpg} MPG compact, {suv.mpg} MPG small SUV). Rental rates, tolls and parking are extra.</p>
       </section>
 
       <section className="mt-10">
