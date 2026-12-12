@@ -9,12 +9,19 @@ interface SaveReportButtonProps {
   onSaveReport: (email: string) => Promise<void>
   hasNewResults: boolean
   hasEmailedResults: boolean
+  /** 'inline' shows the email form right in the results (used on the Fuel
+   *  Savings Calculator); 'floating' is the old corner button + modal. */
+  variant?: 'floating' | 'inline'
+  /** One-line summary of the result, shown in the inline pitch */
+  summary?: string
 }
 
 export default function SaveReportButton({ 
   onSaveReport, 
   hasNewResults, 
-  hasEmailedResults 
+  hasEmailedResults,
+  variant = 'floating',
+  summary,
 }: SaveReportButtonProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [email, setEmail] = useState('')
@@ -43,6 +50,7 @@ export default function SaveReportButton({
         success: true
       })
       
+      if (variant === 'inline') return
       // Close modal after 2 seconds
       setTimeout(() => {
         setIsOpen(false)
@@ -57,6 +65,51 @@ export default function SaveReportButton({
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  if (variant === 'inline') {
+    if (success) {
+      return (
+        <div className="mt-6 p-5 rounded-lg border border-green-700 bg-green-900/30 text-green-200 text-sm" role="status">
+          Sent. Check your inbox for your fuel savings report (and your spam folder if it isn't there in a few minutes).
+        </div>
+      )
+    }
+    if (hasEmailedResults && !hasNewResults) return null
+    return (
+      <div className="mt-6 p-5 sm:p-6 rounded-lg border border-orange-500/60 bg-gradient-to-br from-orange-900/30 to-gray-900/40" data-testid="save-report-inline">
+        <div className="flex items-start gap-3">
+          <Mail className="w-6 h-6 text-orange-400 shrink-0 mt-0.5" strokeWidth={2} />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-lg font-semibold text-white">Email me this comparison</h3>
+            <p className="text-sm text-gray-300 mt-1">
+              {summary ? `${summary} ` : ''}Get the full report with weekly to 10 year costs, so you have it when you talk to the dealer or decide later.
+            </p>
+            <form onSubmit={handleSubmit} className="mt-3 flex flex-col sm:flex-row gap-2">
+              <Input
+                type="email"
+                placeholder="you@email.com"
+                aria-label="Email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="flex-1 px-4 py-3 rounded-lg border border-gray-600 bg-white text-gray-900 placeholder-gray-400"
+                disabled={isSubmitting}
+              />
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-lg disabled:opacity-50"
+              >
+                {isSubmitting ? 'Sending...' : 'Email my report'}
+              </Button>
+            </form>
+            {error && <p className="text-red-400 text-sm mt-2">{error}</p>}
+            <p className="text-xs text-gray-400 mt-2">One email with your report. We never share your address.</p>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   // Hide button if we've emailed results before and there are no new results

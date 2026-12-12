@@ -23,6 +23,7 @@ import Stay22Map from './Stay22Map'
 import AttractionsList from './AttractionsList'
 import WhereToStayPanel, { StayOption } from './WhereToStayPanel'
 import { computeOvernightStops, stayDatesFor, toISODate } from '../utils/tripStays'
+import { generateStay22AllezLink } from '../utils/stay22'
 
 interface HotelArea {
   ok: boolean
@@ -32,7 +33,15 @@ interface HotelArea {
   lng?: number
 }
 
-export default function RoadTripCalculator({ defaultPrices }: { defaultPrices?: { gasoline: number; diesel: number; electric?: number } } = {}) {
+interface RoadTripCalculatorProps {
+  defaultPrices?: { gasoline: number; diesel: number; electric?: number }
+  /** Show the rental car offer (true when RENTAL_CAR_AFFILIATE_URL is set on the server) */
+  rentalCars?: boolean
+  /** Gas price alert sign-up, rendered by the server page and shown under the results */
+  gasAlert?: React.ReactNode
+}
+
+export default function RoadTripCalculator({ defaultPrices, rentalCars = false, gasAlert }: RoadTripCalculatorProps = {}) {
   // State for form inputs
   const [startLocation, setStartLocation] = useState('')
   const [endLocation, setEndLocation] = useState('')
@@ -633,7 +642,26 @@ export default function RoadTripCalculator({ defaultPrices }: { defaultPrices?: 
     return h > 0 ? `${h}h ${m}m` : `${m}m`
   }
   
+  // Offers shown right under the trip cost, where people look after calculating.
+  // Hotel: the first night's stop on long drives, otherwise the destination.
+  const firstStay = stayOptions[0]
+  const firstStayPlace = firstStay ? (firstStay.placeName || '').split(',').slice(0, 2).join(',').trim() : ''
+  const hotelOfferLink = firstStay && firstStay.mapStatus !== 'resolving'
+    ? generateStay22AllezLink({
+        lat: firstStay.address ? undefined : firstStay.lat,
+        lng: firstStay.address ? undefined : firstStay.lng,
+        address: firstStay.address,
+        checkin: firstStay.dates?.checkin,
+        checkout: firstStay.dates?.checkout,
+        adults,
+        campaign: 'roadtrip_results',
+      })
+    : null
+  const startCity = startLocation.split(',').slice(0, 2).join(',').trim()
+  const longTrip = (costs?.distanceMiles ?? 0) >= 300
+
   return (
+    <>
     <div className={`flex flex-col ${showHotelMap ? '' : 'xl:flex-row'} min-h-screen`}>
       {/* Form inputs - before calculation - adjusted to fill more space on mobile */}
       {!route && (
@@ -911,6 +939,50 @@ export default function RoadTripCalculator({ defaultPrices }: { defaultPrices?: 
             </div>
           )}
 
+          {costs && (hotelOfferLink || rentalCars) && (
+            <div className="mx-4 mt-2 grid gap-2 sm:grid-cols-2" data-testid="trip-offers">
+              {hotelOfferLink && (
+                <a
+                  href={hotelOfferLink}
+                  target="_blank"
+                  rel="sponsored noopener"
+                  className="flex items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 hover:bg-emerald-100 hover:border-emerald-400 transition"
+                >
+                  <span className="text-2xl" aria-hidden="true">🏨</span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-gray-900">
+                      {firstStay?.key === 'destination'
+                        ? `Hotels in ${firstStayPlace || 'your destination'}`
+                        : `Night 1 hotel${firstStayPlace ? ` in ${firstStayPlace}` : ''}`}
+                    </span>
+                    <span className="block text-xs text-emerald-800">
+                      {firstStay?.dates ? 'Check prices for your dates →' : 'Compare prices and free cancellation deals →'}
+                    </span>
+                  </span>
+                </a>
+              )}
+              {rentalCars && (
+                <a
+                  href={`/go/rental-car?c=roadtrip_results&city=${encodeURIComponent(startLocation)}`}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  className="flex items-center gap-3 rounded-lg border border-blue-200 bg-white px-3 py-2.5 hover:bg-blue-50 hover:border-blue-400 transition"
+                >
+                  <span className="text-2xl" aria-hidden="true">🚗</span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-gray-900">
+                      {longTrip ? 'Save the miles on your own car' : 'Rent a car for this trip'}
+                    </span>
+                    <span className="block text-xs text-blue-800">
+                      Compare rental cars{startCity ? ` in ${startCity}` : ''} →
+                    </span>
+                  </span>
+                </a>
+              )}
+              <p className="sm:col-span-2 text-[11px] text-gray-500">Partner links. We may earn a commission at no cost to you.</p>
+            </div>
+          )}
+
           {/* Show POI detail panel when a POI is selected */}
           {selectedPOI && (
             <div className="px-4 pt-4">
@@ -1040,5 +1112,11 @@ export default function RoadTripCalculator({ defaultPrices }: { defaultPrices?: 
         )}
       </div>
     </div>
+    {costs && gasAlert && (
+      <div className="px-4 py-8 bg-gray-50 border-t border-gray-200" data-testid="trip-gas-alert">
+        <div className="max-w-3xl mx-auto">{gasAlert}</div>
+      </div>
+    )}
+    </>
   )
 }

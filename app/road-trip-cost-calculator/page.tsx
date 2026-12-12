@@ -7,6 +7,7 @@ export const revalidate = 86400
 import RoadTripPlannerGuide, { PLANNER_FAQS, plannerExample } from '../components/RoadTripPlannerGuide'
 import Link from 'next/link'
 import RoadTripCalculator from '../components/RoadTripCalculator'
+import GasAlertBox from '../components/GasAlertBox'
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card"
 import { MapPin, DollarSign } from 'lucide-react'
 import EmbedSection from '../components/EmbedSection'
@@ -193,7 +194,11 @@ export default function RoadTripCalculatorPage() {
               </div>
             </CardHeader>
             <CardContent className="pt-6 font-heading">
-              <RoadTripCalculator defaultPrices={{ gasoline: getGasPrices().prices.US, diesel: getDieselPrices().prices.US }} />
+              <RoadTripCalculator
+                defaultPrices={{ gasoline: getGasPrices().prices.US, diesel: getDieselPrices().prices.US }}
+                rentalCars={!!process.env.RENTAL_CAR_AFFILIATE_URL}
+                gasAlert={<GasAlertBox source="road-trip-calculator" heading="Driving soon? Get this week's gas prices in your inbox" />}
+              />
             </CardContent>
           </Card>
 

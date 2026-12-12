@@ -2004,6 +2004,18 @@ export default function FuelSavingsCalculator() {
                   </div>
                 </div>
 
+              {/* Email capture right under the answer (was a floating corner
+                  button that sat behind the sticky ad and got no taps) */}
+              <SaveReportButton
+                variant="inline"
+                onSaveReport={handleSaveReport}
+                hasNewResults={hasNewResults}
+                hasEmailedResults={hasEmailedResults}
+                summary={costs.savings.annual !== 0
+                  ? `That's about $${Math.abs(costs.savings.annual).toLocaleString(undefined, { maximumFractionDigits: 0 })} a year, or $${Math.abs(costs.savings.fiveYear).toLocaleString(undefined, { maximumFractionDigits: 0 })} over 5 years.`
+                  : undefined}
+              />
+
               {/* Cost Comparison Graph */}
               <div className="mt-8 bg-gray-900/50 p-6 rounded-lg border border-gray-700">
                 <h3 className="text-xl font-semibold text-white mb-6">Cost Comparison Over Time</h3>
@@ -2199,14 +2211,6 @@ export default function FuelSavingsCalculator() {
           </p>
         </div>
 
-        {/* Add the Save Report button only when results are available */}
-        {costs?.vehicle1 && costs?.vehicle2 && costs?.savings && (
-          <SaveReportButton 
-            onSaveReport={handleSaveReport} 
-            hasNewResults={hasNewResults}
-            hasEmailedResults={hasEmailedResults}
-          />
-        )}
       </div>
     </div>
   )
