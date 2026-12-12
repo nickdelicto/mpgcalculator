@@ -10,14 +10,15 @@ export function middleware(request: NextRequest) {
   
   // Check if accessing admin routes
   if (pathname.startsWith('/bolingo')) {
+    // Request header so server layouts can read the path with headers():
+    // app/bolingo/layout.tsx skips the admin check on the login page, and
+    // app/layout.tsx leaves ads, pixels and tracking off admin pages.
+    const requestHeaders = new Headers(request.headers)
+    requestHeaders.set('x-pathname', pathname)
+    response = NextResponse.next({ request: { headers: requestHeaders } })
+
     // Allow access to login page
-    if (pathname === '/bolingo/login') {
-      // Tell app/bolingo/layout.tsx this is the login page (request header,
-      // so headers() can read it) so it skips the admin check.
-      const requestHeaders = new Headers(request.headers)
-      requestHeaders.set('x-pathname', pathname)
-      return NextResponse.next({ request: { headers: requestHeaders } })
-    }
+    if (pathname === '/bolingo/login') return response
 
     // Check for admin cookie
     const adminToken = request.cookies.get('admin_token')

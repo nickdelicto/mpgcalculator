@@ -55,6 +55,24 @@ export default async function RootLayout({
     console.log('Is embed page?', isEmbed)
   }
 
+  // Admin pages (/bolingo): plain shell with no ads, pixels, tracking or site
+  // header/footer. Checked before embeds, since /bolingo/embed-analytics
+  // contains "/embed".
+  if (pathname.startsWith('/bolingo')) {
+    return (
+      <html lang="en">
+        <head>
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="robots" content="noindex, nofollow" />
+          <link rel="icon" href="/favicon.ico" sizes="any" />
+        </head>
+        <body className={`${openSans.variable} ${nunito.variable} font-sans bg-slate-900`}>
+          {children}
+        </body>
+      </html>
+    )
+  }
+
   // For embed routes, return minimal layout
   if (isEmbed) {
     if (process.env.NODE_ENV === 'development') {

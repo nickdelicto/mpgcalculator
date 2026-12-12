@@ -113,7 +113,7 @@ export default function EmbedAnalytics() {
         <h1 className="text-3xl font-bold">Embed Analytics Dashboard</h1>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
-            <label className="text-sm text-gray-600">
+            <label className="text-sm text-slate-300">
               Auto-update
               <input
                 type="checkbox"
@@ -145,7 +145,7 @@ export default function EmbedAnalytics() {
               </>
             )}
           </button>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-slate-400">
             Last updated: {formatDistanceToNow(lastUpdated, { addSuffix: true })}
           </span>
         </div>
@@ -153,22 +153,22 @@ export default function EmbedAnalytics() {
 
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Card className="p-6">
-          <h3 className="text-lg font-semibold text-gray-600 mb-2">Total Active Embeds</h3>
+        <Card className="bg-slate-800 border-slate-700 text-slate-200 p-6">
+          <h3 className="text-lg font-semibold text-slate-300 mb-2">Total Active Embeds</h3>
           <p className="text-3xl font-bold">{totalSites}</p>
         </Card>
-        <Card className="p-6">
-          <h3 className="text-lg font-semibold text-gray-600 mb-2">Total Loads Today</h3>
+        <Card className="bg-slate-800 border-slate-700 text-slate-200 p-6">
+          <h3 className="text-lg font-semibold text-slate-300 mb-2">Total Loads Today</h3>
           <p className="text-3xl font-bold">{todayLoads.toLocaleString()}</p>
         </Card>
-        <Card className="p-6">
-          <h3 className="text-lg font-semibold text-gray-600 mb-2">Total Loads All Time</h3>
+        <Card className="bg-slate-800 border-slate-700 text-slate-200 p-6">
+          <h3 className="text-lg font-semibold text-slate-300 mb-2">Total Loads All Time</h3>
           <p className="text-3xl font-bold">{totalLoads.toLocaleString()}</p>
         </Card>
       </div>
 
       {/* Daily Stats Chart */}
-      <Card className="mb-8">
+      <Card className="bg-slate-800 border-slate-700 text-slate-200 mb-8">
         <div className="p-6">
           <h2 className="text-xl font-semibold mb-6">Daily Loads (Last 30 Days)</h2>
           <div className="h-[400px]">
@@ -198,7 +198,7 @@ export default function EmbedAnalytics() {
       </Card>
 
       {/* Daily Detailed Stats */}
-      <Card className="mb-8">
+      <Card className="bg-slate-800 border-slate-700 text-slate-200 mb-8">
         <div className="p-6">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-xl font-semibold">Daily Detailed Stats</h2>
@@ -207,12 +207,12 @@ export default function EmbedAnalytics() {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="px-3 py-2 border rounded"
+                className="px-3 py-2 border border-slate-600 rounded bg-slate-900 text-slate-200 [color-scheme:dark]"
               />
               <select
                 value={selectedDomain}
                 onChange={(e) => setSelectedDomain(e.target.value)}
-                className="px-3 py-2 border rounded"
+                className="px-3 py-2 border border-slate-600 rounded bg-slate-900 text-slate-200 [color-scheme:dark]"
               >
                 <option value="">All Domains</option>
                 {stats.overall.map(stat => (
@@ -246,7 +246,7 @@ export default function EmbedAnalytics() {
       </Card>
 
       {/* Overall Stats Table */}
-      <Card className="mb-8">
+      <Card className="bg-slate-800 border-slate-700 text-slate-200 mb-8">
         <div className="p-6">
           <h2 className="text-xl font-semibold mb-4">Overall Embed Sources</h2>
           <Table>

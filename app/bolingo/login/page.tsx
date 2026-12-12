@@ -18,7 +18,7 @@ export default function AdminLogin() {
     })
 
     if (response.ok) {
-      router.push('/bolingo/embed-analytics')
+      router.push('/bolingo/analytics')
     } else {
       setError('Invalid password')
     }

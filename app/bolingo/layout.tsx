@@ -42,14 +42,14 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="bg-white shadow">
+    <div className="min-h-screen bg-slate-900 text-slate-200">
+      <div className="bg-slate-800 border-b border-slate-700">
         <div className="max-w-7xl mx-auto py-4 px-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <h1 className="text-xl font-semibold text-gray-900">Admin Dashboard</h1>
+          <h1 className="text-xl font-semibold text-slate-100">Admin Dashboard</h1>
           <nav className="flex flex-wrap gap-4 text-sm font-medium">
-            <a href="/bolingo/analytics" className="text-blue-600 hover:underline">Site traffic</a>
-            <a href="/bolingo/embed-analytics" className="text-blue-600 hover:underline">Embeds</a>
-            <a href="/bolingo/emails" className="text-blue-600 hover:underline">Report emails</a>
+            <a href="/bolingo/analytics" className="text-blue-400 hover:underline">Site traffic</a>
+            <a href="/bolingo/embed-analytics" className="text-blue-400 hover:underline">Embeds</a>
+            <a href="/bolingo/emails" className="text-blue-400 hover:underline">Report emails</a>
           </nav>
         </div>
       </div>
